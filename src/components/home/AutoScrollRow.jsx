@@ -27,14 +27,23 @@ export default function AutoScrollRow({ children, interval = 3500, label = "Card
   const step = useCallback((dir) => {
     const el = ref.current;
     if (!el) return;
-    const card = el.firstElementChild;
-    const gap = parseFloat(getComputedStyle(el).columnGap || "0") || 0;
-    const width = card ? card.getBoundingClientRect().width + gap : el.clientWidth;
-    const atEnd = el.scrollLeft + el.clientWidth >= el.scrollWidth - 4;
-    const atStart = el.scrollLeft <= 4;
-    if (dir > 0 && atEnd) el.scrollTo({ left: 0, behavior: "smooth" });
-    else if (dir < 0 && atStart) el.scrollTo({ left: el.scrollWidth, behavior: "smooth" });
-    else el.scrollBy({ left: dir * width, behavior: "smooth" });
+    const cards = [...el.children];
+    if (cards.length === 0) return;
+    const pad = parseFloat(getComputedStyle(el).paddingLeft || "0") || 0;
+    const base = el.getBoundingClientRect().left + pad;
+    // Card positions relative to the scroll start, so every stop lands on a card edge.
+    const lefts = cards.map((c) => c.getBoundingClientRect().left - base + el.scrollLeft);
+    const max = el.scrollWidth - el.clientWidth;
+    const cur = el.scrollLeft;
+    let target;
+    if (dir > 0) {
+      target = cur >= max - 4 ? 0 : lefts.find((x) => x > cur + 4);
+      if (target === undefined) target = 0;
+    } else {
+      const prev = [...lefts].reverse().find((x) => x < cur - 4);
+      target = cur <= 4 ? max : prev ?? 0;
+    }
+    el.scrollTo({ left: Math.min(target, max), behavior: "smooth" });
   }, []);
 
   useEffect(() => {

@@ -5,7 +5,7 @@ import { getSeatCapacity, getSeatsLeft } from "@/lib/agencyTrip";
 import { getFallbackTripImage } from "@/services/marketplace/trips.service";
 import { getPublicTripUrl, formatDisplayDate } from "@/lib/utils";
 import { imagesOf } from "@/components/home/HomeTripCard";
-import { unsplash, PHOTO } from "@/components/home/homeData";
+import { unsplash, COMMUNITY_IDEAS, EVENT_KINDS } from "@/components/home/homeData";
 
 /*
  * Option B "Community + events" band: community trips as list rows on the left,
@@ -126,17 +126,31 @@ export default function CommunityEventsBand({ loading, community, nearLabel, eve
           {loading ? (
             <div className="flex flex-col gap-3">{[0, 1, 2].map((i) => <RowSkeleton key={i} />)}</div>
           ) : community.length === 0 ? (
-            <div className="flex flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white sm:flex-row">
-              <div className="flex flex-1 flex-col justify-center p-7">
-                <span className="self-start rounded-full bg-orange-50 px-3 py-1 text-xs font-extrabold uppercase tracking-wide text-[#E8481C]">Free to join</span>
-                <p className="mt-3 text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl">Start the next community trip</p>
-                <p className="mt-2 text-slate-600">No open groups right now. Plan a trip, set the dates and let travellers who like the same things join you, free.</p>
-                <div className="mt-5 flex flex-wrap gap-3">
-                  <button type="button" onClick={planTrip} className="h-11 rounded-xl bg-[#FF5A2C] px-5 text-sm font-extrabold text-white transition-colors hover:bg-[#E8481C]">+ Plan a trip</button>
-                  <Link to="/community-trips" className="flex h-11 items-center rounded-xl border-[1.5px] border-slate-200 px-5 text-sm font-extrabold text-slate-800 hover:border-slate-300">Browse community trips</Link>
-                </div>
-              </div>
-              <img src={unsplash(PHOTO.ladakh, 700)} alt="" loading="lazy" className="hidden w-[38%] object-cover sm:block" />
+            <div className="flex flex-col gap-3">
+              <p className="rounded-xl bg-indigo-50 px-4 py-2.5 text-sm font-semibold text-indigo-900">
+                No open groups right now. Start one of these and travellers can request to join, free.
+              </p>
+              {COMMUNITY_IDEAS.map((idea) => (
+                <button
+                  key={idea.id}
+                  type="button"
+                  onClick={planTrip}
+                  className="group flex items-center gap-4 rounded-[18px] border border-slate-200 bg-white p-2.5 text-left text-slate-900 transition-shadow hover:shadow-[0_12px_28px_rgba(15,23,42,0.10)]"
+                >
+                  <span className="relative h-[104px] w-[120px] shrink-0 overflow-hidden rounded-[14px] bg-slate-700 sm:w-[150px]">
+                    <img src={unsplash(idea.img, 400)} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                  </span>
+                  <span className="flex min-w-0 flex-1 flex-col gap-1.5">
+                    <span className="truncate text-xs font-bold text-slate-500">Trip idea · {idea.place} · {idea.length}</span>
+                    <span className="line-clamp-2 text-base font-extrabold leading-snug sm:text-lg">{idea.title}</span>
+                    <span className="text-xs font-bold text-indigo-700">Be the first host</span>
+                  </span>
+                  <span className="hidden shrink-0 flex-col items-end gap-2 pr-2 sm:flex">
+                    <span className="rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-extrabold text-emerald-700">Free to join</span>
+                    <span className="text-sm font-extrabold text-[#E8481C]">Host this →</span>
+                  </span>
+                </button>
+              ))}
             </div>
           ) : (
             <div className="flex flex-col gap-3">
@@ -156,13 +170,29 @@ export default function CommunityEventsBand({ loading, community, nearLabel, eve
           {eventsLoading ? (
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">{[0, 1, 2, 3].map((i) => <div key={i} className="h-[220px] animate-pulse rounded-[18px] bg-white" />)}</div>
           ) : events.length === 0 ? (
-            <Link to="/events" className="group relative flex min-h-[260px] flex-col justify-end overflow-hidden rounded-3xl bg-slate-700 p-7 text-white">
-              <img src={unsplash(PHOTO.varanasi, 1000)} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
-              <span className="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/40 to-transparent" aria-hidden="true" />
-              <span className="relative text-2xl font-extrabold">No events near you yet</span>
-              <span className="relative mt-1 text-sm text-slate-200">New festivals, concerts and meetups are added every week.</span>
-              <span className="relative mt-4 self-start rounded-xl bg-[#FF5A2C] px-5 py-2.5 text-sm font-extrabold text-white transition-colors group-hover:bg-[#E8481C]">Browse all events →</span>
-            </Link>
+            <div className="flex flex-col gap-3">
+              <p className="rounded-xl bg-amber-50 px-4 py-2.5 text-sm font-semibold text-amber-900">
+                No dated events near you yet. New ones are added every week.
+              </p>
+              <div className="grid grid-cols-2 gap-3">
+                {EVENT_KINDS.map((k) => (
+                  <Link
+                    key={k.id}
+                    to="/events"
+                    className="group flex flex-col overflow-hidden rounded-[18px] border border-slate-200 bg-white text-slate-900 transition-shadow hover:shadow-[0_12px_28px_rgba(15,23,42,0.10)]"
+                  >
+                    <span className="relative block h-[110px] overflow-hidden bg-amber-100">
+                      <img src={unsplash(k.img, 500)} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                    </span>
+                    <span className="flex flex-1 flex-col gap-1 p-3">
+                      <span className="text-[15px] font-extrabold leading-tight">{k.title}</span>
+                      <span className="truncate text-xs font-semibold text-slate-600">{k.note}</span>
+                      <span className="mt-auto pt-1 text-xs font-extrabold text-amber-700">Browse events →</span>
+                    </span>
+                  </Link>
+                ))}
+              </div>
+            </div>
           ) : (
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               {events.map((evt) => (

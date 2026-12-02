@@ -153,3 +153,21 @@ export const SOCIAL_LINKS = [
   { id: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/company/mygrouptrip" },
   { id: "x", label: "X (Twitter)", href: "https://twitter.com/mygrouptrip" },
 ];
+
+/*
+ * Shown only when the live API has no open community trips: trip ideas a
+ * traveller can start hosting. Not listings: no host, dates, seats or price.
+ */
+export const COMMUNITY_IDEAS = [
+  { id: "rafting", title: "Riverside camping & rafting weekend", place: "Rishikesh", length: "2–3 days", img: PHOTO.river },
+  { id: "backwaters", title: "Slow week in the Kerala backwaters", place: "Alleppey & Munnar", length: "5–6 days", img: PHOTO.munnar },
+  { id: "snow", title: "New Year in the snow", place: "Manali", length: "4–5 days", img: PHOTO.manali },
+];
+
+/* Shown only when the live API has no upcoming events: kinds of events people host. */
+export const EVENT_KINDS = [
+  { id: "music", title: "Music festivals", note: "Beach and hill-town gigs", img: PHOTO.beach },
+  { id: "culture", title: "Cultural festivals", note: "Kite, harvest and temple fests", img: PHOTO.jaipur },
+  { id: "nights", title: "Music & food nights", note: "Small-venue evenings", img: PHOTO.temple },
+  { id: "walks", title: "Photo walks & meetups", note: "Ghats, forts and old cities", img: PHOTO.varanasi },
+];
