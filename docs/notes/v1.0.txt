@@ -1,0 +1,24 @@
+================================================================================
+MYGROUPTRIP RELEASE NOTES: v1.0 (FOUNDATION RELEASE)
+================================================================================
+Release Tag: v1.0
+Status: Released & Stable
+
+1. Core Modules
+--------------------------------------------------------------------------------
+- Travel Agency Marketplace: Multi-day packages, seat inventory concurrency holds,
+  traveler inquiries, bookings ledger, and bank settlement workflows.
+- Community Group Travel: P2P trip coordination, GPS convoy live positions,
+  collaborative packing checklists, and group expense splitting.
+- Real-Time Chat & Media: WebSocket connection, voice messages, photo sharing via
+  Cloudflare R2, quote replies, and typing indicators.
+- Admin Control Center: User administration, agency KYC document verification,
+  payout disbursements, transaction auditing, and platform settings.
+
+2. Architecture Axioms (Frozen v1.0)
+--------------------------------------------------------------------------------
+- User.role = USER | ADMIN only.
+- Strict isolation between non-commercial Community Trips and commercial
+  Tour Operator / Agency products.
+- Active Business Context must be explicit and verified server-side on every request.
+================================================================================

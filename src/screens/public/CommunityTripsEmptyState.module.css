@@ -1,0 +1,84 @@
+.panel {
+  animation: community-arrive 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.illustration {
+  position: relative;
+  width: 240px;
+  max-width: 100%;
+  height: 128px;
+  margin: 0 auto 12px;
+  color: hsl(var(--community));
+}
+.route {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.route path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-dasharray: 4 7;
+  opacity: 0.35;
+  animation: community-route 2200ms ease-out both;
+}
+.people {
+  position: absolute;
+  inset: 24px auto auto 80px;
+  display: grid;
+  place-items: center;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: hsl(var(--community) / 0.08);
+  border: 1px solid hsl(var(--community) / 0.16);
+  animation: community-float 1600ms ease-in-out 3;
+}
+.people::before {
+  content: '';
+  position: absolute;
+  inset: -10px;
+  border: 1px solid hsl(var(--community) / 0.12);
+  border-radius: inherit;
+  animation: community-breathe 1600ms ease-in-out 3;
+}
+.pin {
+  position: absolute;
+  left: 20px;
+  top: 21px;
+  animation: community-float 1600ms 150ms ease-in-out 3;
+}
+.compass {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  animation: community-float 1600ms 100ms ease-in-out 3;
+}
+.copy, .action {
+  animation: community-arrive 650ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.copy { animation-delay: 100ms; }
+.action { animation-delay: 200ms; }
+@keyframes community-arrive {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes community-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+@keyframes community-breathe {
+  0%, 100% { opacity: 0.5; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.06); }
+}
+@keyframes community-route {
+  from { stroke-dashoffset: 44; opacity: 0; }
+  to { stroke-dashoffset: 0; opacity: 0.35; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .panel, .people, .people::before, .pin, .compass, .copy, .action, .route path {
+    animation: none;
+  }
+}

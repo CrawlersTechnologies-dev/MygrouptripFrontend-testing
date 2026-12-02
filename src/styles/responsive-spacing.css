@@ -1,0 +1,31 @@
+/* MGT / Spacing / Responsive — opt-in semantic layout roles.
+ * Mirrors Figma Mobile / Tablet / Desktop modes; base spacing stays fixed.
+ * Breakpoints match the existing md (768px) and xl (1280px) conventions.
+ * No page or component uses these automatically. */
+:root {
+  --mgt-layout-page-inset: var(--mgt-space-04);
+  --mgt-layout-section-gap: var(--mgt-space-08);
+  --mgt-layout-card-padding: var(--mgt-space-04);
+  --mgt-layout-grid-gap: var(--mgt-space-04);
+  --mgt-layout-stack-gap: var(--mgt-space-03);
+}
+
+@media (min-width: 768px) {
+  :root {
+    --mgt-layout-page-inset: var(--mgt-space-06);
+    --mgt-layout-section-gap: var(--mgt-space-10);
+    --mgt-layout-card-padding: var(--mgt-space-05);
+    --mgt-layout-grid-gap: var(--mgt-space-06);
+    --mgt-layout-stack-gap: var(--mgt-space-04);
+  }
+}
+
+@media (min-width: 1280px) {
+  :root {
+    --mgt-layout-page-inset: var(--mgt-space-07);
+    --mgt-layout-section-gap: var(--mgt-space-11);
+    --mgt-layout-card-padding: var(--mgt-space-06);
+    --mgt-layout-grid-gap: var(--mgt-space-07);
+    --mgt-layout-stack-gap: var(--mgt-space-06);
+  }
+}

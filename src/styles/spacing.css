@@ -1,0 +1,19 @@
+/* MGT / Spacing — exact Figma foundation values.
+ * Source: MyGroupTrip Design System, Documentation > MGT / Spacing (2001:2530).
+ * Tokens are opt-in: do not replace existing page spacing automatically.
+ * Responsive layouts select these values through breakpoint-prefixed utilities. */
+:root {
+  --mgt-space-01: 4px;
+  --mgt-space-02: 8px;
+  --mgt-space-03: 12px;
+  --mgt-space-04: 16px;
+  --mgt-space-05: 20px;
+  --mgt-space-06: 24px;
+  --mgt-space-07: 32px;
+  --mgt-space-08: 40px;
+  --mgt-space-09: 48px;
+  --mgt-space-10: 64px;
+  --mgt-space-11: 80px;
+  --mgt-space-12: 96px;
+  --mgt-space-13: 120px;
+}

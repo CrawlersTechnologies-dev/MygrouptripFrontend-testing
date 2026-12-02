@@ -1,0 +1,5 @@
+.root { position: fixed; inset: 0 0 auto; z-index: 10000; pointer-events: none; }
+.track { height: 3px; overflow: hidden; background: var(--color-background-accent); }
+.bar { width: 40%; height: 100%; background: var(--color-action-primary); animation: navigation-progress 1.2s ease-in-out infinite; }
+@keyframes navigation-progress { from { transform: translateX(-100%); } to { transform: translateX(350%); } }
+@media (prefers-reduced-motion: reduce) { .bar { animation: none; width: 100%; } }

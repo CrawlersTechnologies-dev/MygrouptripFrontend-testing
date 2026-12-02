@@ -1,0 +1,36 @@
+import assert from 'node:assert/strict';
+import { applyTripInventory } from '../src/lib/tripInventory.js';
+
+const trip = { trip_id: 'public-id', slug: 'public-id', operator_slug: 'agency-slug', db_trip_id: 'internal-id', available_seats: 7, joining_open: true };
+assert.equal(applyTripInventory(trip, { tripId: 'other-id', availableQuantity: 0 }), trip);
+const full = applyTripInventory(trip, { tripId: 'internal-id', totalCapacity: 10, heldQuantity: 2, bookedQuantity: 8, availableQuantity: 0, joiningOpen: false, bookingStatus: 'CLOSED', price_per_person: 0 });
+assert.equal(full.trip_id, 'public-id');
+assert.equal(full.operator_slug, 'agency-slug');
+assert.equal(full.db_trip_id, 'internal-id');
+assert.equal(full.available_seats, 0);
+assert.equal(full.spots_left, 0);
+assert.equal(full.joining_open, false);
+assert.equal(full.price_per_person, 0);
+const partial = applyTripInventory(trip, { trip_id: 'internal-id', booking_status: 'CLOSED', joining_open: false });
+assert.equal(partial.available_seats, 7);
+assert.equal(partial.joining_open, false);
+const computed = applyTripInventory(trip, { tripId: 'internal-id', total_capacity: 10, held_quantity: 2, booked_quantity: 3 });
+assert.equal(computed.available_seats, 5);
+assert.equal(applyTripInventory(trip, { tripId: 'internal-id', availableQuantity: -1 }).available_seats, 7);
+console.log('Trip inventory patch tests passed.');
+
+const selectedDeparture = { ...trip, tour_id: 'internal-id', departure_id: 'departure-a', total_seats: 14, booked_seats: 12, available_seats: 2 };
+assert.equal(applyTripInventory(selectedDeparture, { tripId: 'internal-id', departureId: 'departure-b', totalSeats: 20, availableQuantity: 0, price: 99 }), selectedDeparture);
+assert.equal(applyTripInventory(selectedDeparture, { tripId: 'internal-id', totalSeats: 20, status: 'PUBLISHED' }), selectedDeparture);
+const held = applyTripInventory(selectedDeparture, { tripId: 'internal-id', departureId: 'departure-a', totalSeats: 14, bookedQuantity: 12, heldQuantity: 2, availableQuantity: 0, status: 'SOLD_OUT', availability_status: 'TEMPORARILY_HELD' });
+assert.equal(held.available_seats, 0);
+assert.equal(held.held_seats, 2);
+assert.equal(held.booked_seats, 12);
+assert.equal(held.joining_open, false);
+assert.equal(held.availability_status, 'TEMPORARILY_HELD');
+const released = applyTripInventory(held, { tripId: 'internal-id', departureId: 'departure-a', totalSeats: 14, bookedQuantity: 12, heldQuantity: 0, availableQuantity: 2, status: 'OPEN' });
+assert.equal(released.available_seats, 2);
+assert.equal(released.joining_open, true);
+const closed = applyTripInventory(held, { tripId: 'internal-id', departureId: 'departure-a', heldQuantity: 0, availableQuantity: 2, status: 'CLOSED' });
+assert.equal(closed.joining_open, false);
+assert.doesNotThrow(() => applyTripInventory(selectedDeparture, { tripId: 'internal-id', departureId: 'departure-a', start_date: 'malformed-date' }));

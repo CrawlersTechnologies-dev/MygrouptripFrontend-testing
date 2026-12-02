@@ -1,0 +1,3 @@
+/* Standard MGT icons inherit the surrounding semantic light/dark colour.
+ * Geometry is set by the shared MgtIcon size prop, not page-specific CSS. */
+.mgt-icon { display: inline-block; flex-shrink: 0; color: inherit; fill: currentColor; vertical-align: middle; pointer-events: none; }

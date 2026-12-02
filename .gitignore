@@ -1,0 +1,41 @@
+# dependencies
+/node_modules
+/.pnp
+.pnp.js
+
+# next.js
+/.next/
+/out/
+next-env.d.ts
+
+# testing
+/coverage
+/playwright-report
+/test-results
+/audit-screenshots
+
+# production
+/build
+/dist
+
+# misc
+.DS_Store
+*.tsbuildinfo
+
+# Environment files (template .env.example is tracked; real values stay on
+# the servers). NOTE: Next.js inlines NEXT_PUBLIC_* at build time, so these
+# are public by construction, not secrets.
+.env
+.env.local
+.env.staging
+.env.production
+.env.*.local
+
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+
+
+
+

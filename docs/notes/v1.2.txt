@@ -1,0 +1,28 @@
+================================================================================
+MYGROUPTRIP RELEASE NOTES: v1.2 (PLANNED: GLOBAL LOCALIZATION IMPLEMENTATION)
+================================================================================
+Release Tag: v1.2
+Status: Planned / Future
+
+1. Planned Objectives
+--------------------------------------------------------------------------------
+Execute the implementation requirements established in ADR-001:
+
+- Country Registry (`src/config/countries/`):
+  * Country configuration schema containing calling code, currency, locale,
+    timezone, payment gateways, tax rules, and address/bank schemas.
+  * Initial profile: India (`IN`), followed by UAE (`AE`) and Southeast Asia.
+
+- Universal Currency & Minor Units Engine:
+  * Normalized backend schemas storing `amount` (integer cents/paise) and `currency`.
+  * Centralized `formatMoney({ amount, currency, locale })` utility replacing
+    scattered string templates.
+
+- International Phone & Communication:
+  * Dynamic phone input with country flag selector and E.164 standardization.
+  * Provider abstraction for SMS/WhatsApp verification across global territories.
+
+- Pluggable Payment Gateways:
+  * Backend `PaymentProvider` interface supporting Razorpay in India and
+    Stripe/Adyen for international markets.
+================================================================================

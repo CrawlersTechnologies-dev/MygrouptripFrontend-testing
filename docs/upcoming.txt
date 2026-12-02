@@ -1,0 +1,98 @@
+================================================================================
+          MYGROUPTRIP - UPCOMING RELEASE: EVENT RBAC ARCHITECTURE
+================================================================================
+
+This document details the planned Event-scoped Role-Based Access Control (RBAC) 
+architecture deferred to the next release.
+
+--------------------------------------------------------------------------------
+1. Planned Event Roles
+--------------------------------------------------------------------------------
+- HOST:
+  Primary event owner and creator. Full administrative and financial control over
+  the event.
+
+- STAFF:
+  Operational event coordinator. Assists with event logistics, attendee 
+  inspection, and announcements.
+
+- CHECKIN:
+  Gate volunteer / Door attendant. Restricted scanner interface to scan and 
+  validate QR ticket passes at entry gates.
+
+--------------------------------------------------------------------------------
+2. Planned Event Capabilities & Permissions Matrix
+--------------------------------------------------------------------------------
+Capability / Permission               | HOST | STAFF | CHECKIN
+--------------------------------------+------+-------+--------
+EVENT_VIEW                            |  YES |  YES  |   YES
+TICKET_SCAN (QR camera validator)     |  YES |  YES  |   YES
+TICKET_CHECKIN (Admit attendee)       |  YES |  YES  |   YES
+ATTENDEE_VIEW (Attendee directory)    |  YES |  YES  |    NO
+ANNOUNCEMENT_POST (Event broadcast)   |  YES |  YES  |    NO
+EVENT_MANAGE (Edit details, venue)    |  YES |   NO  |    NO
+TICKET_MANAGE (Tiers, capacity, price)|  YES |   NO  |    NO
+STAFF_MANAGE (Add/remove staff)       |  YES |   NO  |    NO
+REVENUE_VIEW (Sales, gross income)    |  YES |   NO  |    NO
+PAYOUT_REQUEST (Bank settlement)      |  YES |   NO  |    NO
+EVENT_DELETE (Cancel/delete event)    |  YES |   NO  |    NO
+
+--------------------------------------------------------------------------------
+3. Planned Database Model (Prisma)
+--------------------------------------------------------------------------------
+model EventStaff {
+  staff_id     String   @id @default(cuid())
+  event_id     String
+  user_id      String
+  role         String   @default("CHECKIN") // HOST | STAFF | CHECKIN
+  assigned_by  String
+  assigned_at  DateTime @default(now())
+
+  event CommunityEvent @relation(fields: [event_id], references: [event_id], onDelete: Cascade)
+  user  User           @relation(fields: [user_id], references: [user_id], onDelete: Cascade)
+
+  @@unique([event_id, user_id])
+  @@map("event_staff")
+}
+
+--------------------------------------------------------------------------------
+4. Planned API Endpoints & Authorization Guards
+--------------------------------------------------------------------------------
+- GET    /api/events/:event_id/staff
+  Guard: requireEventPermission(event_id, user, 'STAFF_MANAGE') -> Lists staff
+
+- POST   /api/events/:event_id/staff
+  Guard: requireEventPermission(event_id, user, 'STAFF_MANAGE') -> Assigns role
+
+- DELETE /api/events/:event_id/staff/:user_id
+  Guard: requireEventPermission(event_id, user, 'STAFF_MANAGE') -> Removes staff
+
+- POST   /api/events/:event_id/check-in
+  Guard: requireEventPermission(event_id, user, 'TICKET_CHECKIN') -> Scans pass
+
+--------------------------------------------------------------------------------
+5. Integration with Current Extensible RBAC Engine
+--------------------------------------------------------------------------------
+When ready to implement, add `EventRole` and `EventPermission` into 
+`src/shared/auth/rbac.types.ts` and attach `requireEventPermission` into 
+`src/shared/auth/rbac.service.ts`. No changes to User or Trip RBAC required.
+
+--------------------------------------------------------------------------------
+6. Planned Architecture: Global-First Localization & Multi-Region (Deferred)
+--------------------------------------------------------------------------------
+Permanent Architecture Decision (ADR-001):
+"India is the first market, not a hard-coded platform assumption."
+
+Core Architectural Rules for Future Implementation:
+- No hard-coded `+91` (International country selector + E.164 phone formats).
+- No hard-coded `₹` or `INR` (Centralized `formatMoney` & dynamic currency per country/trip).
+- Stored currency/prices in minor units (integer cents/paise) with ISO-4217 code.
+- No hard-coded `IST` (UTC storage, trip destination/user timezone display).
+- No hard-coded GST/tax rules (Country-specific tax configuration layer).
+- No India-only address, bank, or KYC fields (Country-driven bank/address schema).
+- No fixed 10-digit phone validation (Country-specific telephone metadata rules).
+- No Razorpay-only payment architecture (Pluggable `PaymentGateway` adapter interface).
+- Country, currency, tax, payment, phone, localization, etc. are configuration/provider driven.
+- Implementation is deferred; this is a permanent architectural mandate for future releases.
+Detailed specification: docs/architecture/ADR-001-GLOBAL-FIRST-ARCHITECTURE.md
+================================================================================

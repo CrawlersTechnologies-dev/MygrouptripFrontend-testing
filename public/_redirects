@@ -1,0 +1,17 @@
+# Cloudflare Pages / Netlify redirect rules.
+#
+# Scope is deliberately limited to what `next.config.ts` cannot express: the
+# host-based apex -> www canonical redirect. Every path-based redirect lives in
+# `next.config.ts` so there is exactly one source of truth and the two files
+# cannot drift apart.
+#
+# This file previously carried the pre-cutover SPA rules as well, rewriting
+# /user/*, /events*, /community-trips/*, /tour-operators/*, /trips/* and
+# /:operatorSlug/:tripSlug to /app.html with a 200. That rewrite belongs to the
+# react-router SPA era. The App Router serves those URLs from the route tree
+# itself and there is no public/app.html in this project, so on any platform that
+# honours these rules it sent the entire authenticated and trip-detail surface to
+# a 404. Do not reintroduce SPA rewrites here.
+
+https://mygrouptrip.in/*        https://www.mygrouptrip.in/:splat    301!
+http://mygrouptrip.in/*         https://www.mygrouptrip.in/:splat    301!

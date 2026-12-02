@@ -1,0 +1,35 @@
+# MyGroupTrip
+
+> MyGroupTrip is a marketplace and technology platform connecting travelers with verified independent tour operators, travel agencies, and community trips across India.
+
+MyGroupTrip does not operate the tours directly. Instead, we provide the open marketplace and software infrastructure that brings travelers and verified independent operators together with transparent pricing, seat availability, digital boarding passes, live convoy GPS tracking, and emergency SOS coordination.
+
+## Core Marketplace
+- [Explore Trips](https://www.mygrouptrip.in/trips): Browse upcoming verified group tours, trekking expeditions, road trips, and weekend getaways.
+- [Tour Operators Directory](https://www.mygrouptrip.in/tour-operators): Directory of verified independent tour operators and travel agencies.
+- [Destinations Directory](https://www.mygrouptrip.in/destinations): Curated destination travel guides, attractions, best seasons, and circuits across India.
+- [Community Trips](https://www.mygrouptrip.in/community-trips): Peer-led group journeys, convoys, and road trips organized by travelers.
+
+## Trip Categories
+- [Group Tours](https://www.mygrouptrip.in/group-tours): Curated fixed-departure group departures with transparent pricing and real-time seat availability.
+- [Weekend Trips](https://www.mygrouptrip.in/weekend-trips): Short 2-3 day weekend getaways departing Friday/Saturday.
+- [Trekking Trips](https://www.mygrouptrip.in/trekking-trips): High-altitude Himalayan treks, forest trails, and mountain expeditions.
+- [Adventure Trips](https://www.mygrouptrip.in/adventure-trips): High-adrenaline group rafting, paragliding, safaris, and expeditions.
+- [Road Trips](https://www.mygrouptrip.in/road-trips): Overland SUV convoys, bike trips, and scenic highway journeys.
+
+## Destinations
+- [Manali Travel Guide](https://www.mygrouptrip.in/destinations/manali): Solang Valley, Rohtang Pass, Atal Tunnel, and mountain trekking.
+- [Goa Travel Guide](https://www.mygrouptrip.in/destinations/goa): North & South Goa coastal tours, water sports, and beach getaways.
+- [Ladakh Travel Guide](https://www.mygrouptrip.in/destinations/ladakh): Pangong Tso, Khardung La Pass, Nubra Valley, and overland bike expeditions.
+- [Kashmir Travel Guide](https://www.mygrouptrip.in/destinations/kashmir): Srinagar houseboats, Gulmarg gondola, and Pahalgam valleys.
+- [Rishikesh Travel Guide](https://www.mygrouptrip.in/destinations/rishikesh): River rafting, riverside camping, and yoga retreats.
+
+## About & Policies
+- [About Us](https://www.mygrouptrip.in/about-us): Learn about MyGroupTrip's marketplace model, technology platform, and mission.
+- [Help Center & FAQ](https://www.mygrouptrip.in/help): Frequently asked questions, booking guidance, and traveler support.
+- [Terms & Conditions](https://www.mygrouptrip.in/terms-and-conditions): Platform terms of service for travelers and organizers.
+- [Privacy Policy](https://www.mygrouptrip.in/privacy-policy): Traveler and operator data privacy and security commitments.
+- [Cancellation & Refund Policy](https://www.mygrouptrip.in/cancellation-and-refund-policy): Transparent booking and cancellation rules.
+- [Payment & Booking Policy](https://www.mygrouptrip.in/payment-and-booking-policy): Payment processing, seat hold, and transaction guidelines.
+- [Tour Operator Terms](https://www.mygrouptrip.in/operator-terms): Commercial guidelines and compliance rules for tour operators.
+- [Community Guidelines](https://www.mygrouptrip.in/community-guidelines): Traveler code of conduct, inclusivity, and eco-conscious travel principles.

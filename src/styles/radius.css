@@ -1,0 +1,14 @@
+/* MGT / Radius — exact Figma foundation values.
+ * Source: MyGroupTrip Design System, Documentation > MGT / Radius (2001:2391).
+ * Namespaced to preserve the existing --radius and unprefixed Tailwind classes.
+ * Figma Full is 999px, not Tailwind's rounded-full value of 9999px. */
+:root {
+  --mgt-radius-none: 0px;
+  --mgt-radius-xs: 4px;
+  --mgt-radius-sm: 8px;
+  --mgt-radius-md: 12px;
+  --mgt-radius-lg: 16px;
+  --mgt-radius-xl: 24px;
+  --mgt-radius-2xl: 32px;
+  --mgt-radius-full: 999px;
+}

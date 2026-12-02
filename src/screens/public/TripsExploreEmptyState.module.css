@@ -1,0 +1,39 @@
+.panel { animation: empty-arrive 500ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.illustration {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 88px;
+  height: 88px;
+  margin-inline: auto;
+  color: var(--color-action-primary);
+  border-radius: 50%;
+  background: color-mix(in srgb, currentColor 8%, transparent);
+}
+.illustration::before {
+  content: '';
+  position: absolute;
+  inset: -7px;
+  border: 1px dashed color-mix(in srgb, currentColor 30%, transparent);
+  border-radius: inherit;
+  animation: empty-orbit 1600ms ease-in-out 3;
+}
+.compass { animation: empty-compass 1600ms ease-in-out 3; }
+.copy { animation: empty-arrive 600ms 80ms ease-out both; }
+.actions { animation: empty-arrive 600ms 160ms ease-out both; }
+@keyframes empty-arrive {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes empty-compass {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  35% { transform: translateY(-4px) rotate(-18deg); }
+  70% { transform: translateY(-2px) rotate(12deg); }
+}
+@keyframes empty-orbit {
+  0%, 100% { transform: rotate(0) scale(1); opacity: 0.55; }
+  50% { transform: rotate(22deg) scale(1.05); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .panel, .compass, .illustration::before, .copy, .actions { animation: none; }
+}

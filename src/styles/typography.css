@@ -1,0 +1,376 @@
+/**
+ * MyGroupTrip typography — verified against the Figma Design System.
+ * Mobile: <768px | Tablet: 768–1279px | Desktop: >=1280px.
+ * Sizes and line heights use rem so browser font-size preferences still work.
+ * Color tokens, button geometry, and page-specific layouts are unchanged.
+ * Articullare classes are prepared but use the primary fallback until its
+ * licensed webfont is supplied; no missing asset is requested.
+ */
+:root {
+  /* Figma MGT/Standard/Heading/H3, used by the login card on every device. */
+  --mgt-standard-heading-h3-size: 1.5rem;
+  --mgt-standard-heading-h3-leading: 2rem;
+  --mgt-display-xl-size: 2.75rem;
+  --mgt-display-xl-leading: 3.25rem;
+  --mgt-display-lg-size: 2.5rem;
+  --mgt-display-lg-leading: 3rem;
+  --mgt-display-md-size: 2.125rem;
+  --mgt-display-md-leading: 2.625rem;
+  --mgt-heading-h1-size: 2rem;
+  --mgt-heading-h1-leading: 2.5rem;
+  --mgt-heading-h2-size: 1.625rem;
+  --mgt-heading-h2-leading: 2.125rem;
+  --mgt-heading-h3-size: 1.375rem;
+  --mgt-heading-h3-leading: 1.875rem;
+  --mgt-heading-h4-size: 1.125rem;
+  --mgt-heading-h4-leading: 1.625rem;
+  --mgt-body-lg-size: 1rem;
+  --mgt-body-lg-leading: 1.5rem;
+  --mgt-body-md-size: 1rem;
+  --mgt-body-md-leading: 1.5rem;
+  --mgt-body-sm-size: 0.875rem;
+  --mgt-body-sm-leading: 1.25rem;
+  --mgt-label-lg-size: 1rem;
+  --mgt-label-lg-leading: 1.5rem;
+  --mgt-label-md-size: 0.875rem;
+  --mgt-label-md-leading: 1.25rem;
+  --mgt-label-sm-size: 0.75rem;
+  --mgt-label-sm-leading: 1rem;
+  --mgt-caption-size: 0.75rem;
+  --mgt-caption-leading: 1rem;
+  --mgt-secondary-body-size: 1rem;
+  --mgt-secondary-body-leading: 1.5rem;
+  --mgt-secondary-body-sm-size: 0.875rem;
+  --mgt-secondary-body-sm-leading: 1.25rem;
+  --mgt-secondary-label-size: 0.875rem;
+  --mgt-secondary-label-leading: 1.25rem;
+  --mgt-secondary-caption-size: 0.75rem;
+  --mgt-secondary-caption-leading: 1rem;
+  --mgt-stylized-display-size: 2.125rem;
+  --mgt-stylized-display-leading: 2.625rem;
+  --mgt-stylized-heading-size: 1.625rem;
+  --mgt-stylized-heading-leading: 2.125rem;
+  --mgt-stylized-accent-size: 1.375rem;
+  --mgt-stylized-accent-leading: 1.875rem;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --mgt-display-xl-size: 3.5rem;
+    --mgt-display-xl-leading: 4rem;
+    --mgt-display-lg-size: 3rem;
+    --mgt-display-lg-leading: 3.5rem;
+    --mgt-display-md-size: 2.5rem;
+    --mgt-display-md-leading: 3rem;
+    --mgt-heading-h1-size: 2.25rem;
+    --mgt-heading-h1-leading: 2.75rem;
+    --mgt-heading-h2-size: 1.75rem;
+    --mgt-heading-h2-leading: 2.25rem;
+    --mgt-heading-h4-size: 1.25rem;
+    --mgt-heading-h4-leading: 1.75rem;
+    --mgt-body-lg-size: 1.125rem;
+    --mgt-body-lg-leading: 1.75rem;
+    --mgt-stylized-display-size: 2.5rem;
+    --mgt-stylized-display-leading: 3rem;
+    --mgt-stylized-heading-size: 1.75rem;
+    --mgt-stylized-heading-leading: 2.25rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  :root {
+    --mgt-display-xl-size: 4rem;
+    --mgt-display-xl-leading: 4.5rem;
+    --mgt-display-lg-size: 3.5rem;
+    --mgt-display-lg-leading: 4rem;
+    --mgt-display-md-size: 3rem;
+    --mgt-display-md-leading: 3.5rem;
+    --mgt-heading-h1-size: 2.5rem;
+    --mgt-heading-h1-leading: 3rem;
+    --mgt-heading-h2-size: 2rem;
+    --mgt-heading-h2-leading: 2.5rem;
+    --mgt-heading-h3-size: 1.5rem;
+    --mgt-heading-h3-leading: 2rem;
+    --mgt-stylized-display-size: 3rem;
+    --mgt-stylized-display-leading: 3.5rem;
+    --mgt-stylized-heading-size: 2rem;
+    --mgt-stylized-heading-leading: 2.5rem;
+    --mgt-stylized-accent-size: 1.5rem;
+    --mgt-stylized-accent-leading: 2rem;
+  }
+}
+
+body {
+  font-family: var(--font-primary);
+  font-size: 1rem;
+  line-height: 1.5;
+  font-weight: 400;
+}
+
+.display-xl {
+  font-family: var(--font-primary);
+  font-size: var(--mgt-display-xl-size);
+  line-height: var(--mgt-display-xl-leading);
+  font-weight: 700;
+  --mgt-emphasized-weight: 800;
+  letter-spacing: 0;
+  margin: 0;
+  text-wrap: balance;
+}
+
+.display-lg {
+  font-family: var(--font-primary);
+  font-size: var(--mgt-display-lg-size);
+  line-height: var(--mgt-display-lg-leading);
+  font-weight: 700;
+  --mgt-emphasized-weight: 800;
+  letter-spacing: 0;
+  margin: 0;
+  text-wrap: balance;
+}
+
+.display-md {
+  font-family: var(--font-primary);
+  font-size: var(--mgt-display-md-size);
+  line-height: var(--mgt-display-md-leading);
+  font-weight: 700;
+  --mgt-emphasized-weight: 800;
+  letter-spacing: 0;
+  margin: 0;
+  text-wrap: balance;
+}
+
+.heading-h1 {
+  font-family: var(--font-primary);
+  font-size: var(--mgt-heading-h1-size);
+  line-height: var(--mgt-heading-h1-leading);
+  font-weight: 700;
+  --mgt-emphasized-weight: 800;
+  letter-spacing: 0;
+  margin: 0;
+  text-wrap: balance;
+}
+
+.heading-h2 {
+  font-family: var(--font-primary);
+  font-size: var(--mgt-heading-h2-size);
+  line-height: var(--mgt-heading-h2-leading);
+  font-weight: 700;
+  --mgt-emphasized-weight: 800;
+  letter-spacing: 0;
+  margin: 0;
+  text-wrap: balance;
+}
+
+.heading-h3 {
+  font-family: var(--font-primary);
+  font-size: var(--mgt-heading-h3-size);
+  line-height: var(--mgt-heading-h3-leading);
+  font-weight: 700;
+  --mgt-emphasized-weight: 800;
+  letter-spacing: 0;
+  margin: 0;
+  text-wrap: balance;
+}
+
+/* Opt into the existing Figma Standard scale without changing responsive H3. */
+.heading-h3[data-type-scale="standard"] {
+  --mgt-heading-h3-size: var(--mgt-standard-heading-h3-size);
+  --mgt-heading-h3-leading: var(--mgt-standard-heading-h3-leading);
+}
+
+.heading-h4 {
+  font-family: var(--font-primary);
+  font-size: var(--mgt-heading-h4-size);
+  line-height: var(--mgt-heading-h4-leading);
+  font-weight: 600;
+  --mgt-emphasized-weight: 700;
+  letter-spacing: 0;
+  margin: 0;
+  text-wrap: balance;
+}
+
+.body-lg,
+.body-xl,
+.subtitle {
+  font-family: var(--font-primary);
+  font-size: var(--mgt-body-lg-size);
+  line-height: var(--mgt-body-lg-leading);
+  font-weight: 400;
+  --mgt-emphasized-weight: 500;
+  letter-spacing: 0;
+  margin: 0;
+}
+
+.body-md,
+.body {
+  font-family: var(--font-primary);
+  font-size: var(--mgt-body-md-size);
+  line-height: var(--mgt-body-md-leading);
+  font-weight: 400;
+  --mgt-emphasized-weight: 500;
+  letter-spacing: 0;
+  margin: 0;
+}
+
+.body-sm {
+  font-family: var(--font-primary);
+  font-size: var(--mgt-body-sm-size);
+  line-height: var(--mgt-body-sm-leading);
+  font-weight: 400;
+  --mgt-emphasized-weight: 500;
+  letter-spacing: 0;
+  margin: 0;
+}
+
+.label-lg,
+.heading-h5 {
+  font-family: var(--font-primary);
+  font-size: var(--mgt-label-lg-size);
+  line-height: var(--mgt-label-lg-leading);
+  font-weight: 600;
+  --mgt-emphasized-weight: 700;
+  letter-spacing: 0;
+  margin: 0;
+}
+
+.label-md {
+  font-family: var(--font-primary);
+  font-size: var(--mgt-label-md-size);
+  line-height: var(--mgt-label-md-leading);
+  font-weight: 600;
+  --mgt-emphasized-weight: 700;
+  letter-spacing: 0;
+  margin: 0;
+}
+
+.label-sm,
+.heading-h6 {
+  font-family: var(--font-primary);
+  font-size: var(--mgt-label-sm-size);
+  line-height: var(--mgt-label-sm-leading);
+  font-weight: 600;
+  --mgt-emphasized-weight: 700;
+  letter-spacing: 0;
+  margin: 0;
+}
+
+.caption {
+  font-family: var(--font-primary);
+  font-size: var(--mgt-caption-size);
+  line-height: var(--mgt-caption-leading);
+  font-weight: 500;
+  --mgt-emphasized-weight: 600;
+  letter-spacing: 0;
+  margin: 0;
+}
+
+.secondary-body {
+  font-family: var(--font-secondary);
+  font-size: var(--mgt-secondary-body-size);
+  line-height: var(--mgt-secondary-body-leading);
+  font-weight: 400;
+  --mgt-emphasized-weight: 500;
+  letter-spacing: 0;
+  margin: 0;
+  font-optical-sizing: none;
+  font-variation-settings: "opsz" 14;
+}
+
+.secondary-body-sm {
+  font-family: var(--font-secondary);
+  font-size: var(--mgt-secondary-body-sm-size);
+  line-height: var(--mgt-secondary-body-sm-leading);
+  font-weight: 400;
+  --mgt-emphasized-weight: 500;
+  letter-spacing: 0;
+  margin: 0;
+  font-optical-sizing: none;
+  font-variation-settings: "opsz" 14;
+}
+
+.secondary-label {
+  font-family: var(--font-secondary);
+  font-size: var(--mgt-secondary-label-size);
+  line-height: var(--mgt-secondary-label-leading);
+  font-weight: 600;
+  --mgt-emphasized-weight: 700;
+  letter-spacing: 0;
+  margin: 0;
+  font-optical-sizing: none;
+  font-variation-settings: "opsz" 14;
+}
+
+.secondary-caption {
+  font-family: var(--font-secondary);
+  font-size: var(--mgt-secondary-caption-size);
+  line-height: var(--mgt-secondary-caption-leading);
+  font-weight: 500;
+  --mgt-emphasized-weight: 600;
+  letter-spacing: 0;
+  margin: 0;
+  font-optical-sizing: none;
+  font-variation-settings: "opsz" 14;
+}
+
+.stylized-display {
+  font-family: var(--font-stylized);
+  font-size: var(--mgt-stylized-display-size);
+  line-height: var(--mgt-stylized-display-leading);
+  font-weight: 400;
+  --mgt-emphasized-weight: 400;
+  letter-spacing: 0;
+  margin: 0;
+}
+
+.stylized-heading {
+  font-family: var(--font-stylized);
+  font-size: var(--mgt-stylized-heading-size);
+  line-height: var(--mgt-stylized-heading-leading);
+  font-weight: 400;
+  --mgt-emphasized-weight: 400;
+  letter-spacing: 0;
+  margin: 0;
+}
+
+.stylized-accent {
+  font-family: var(--font-stylized);
+  font-size: var(--mgt-stylized-accent-size);
+  line-height: var(--mgt-stylized-accent-leading);
+  font-weight: 400;
+  --mgt-emphasized-weight: 400;
+  letter-spacing: 0;
+  margin: 0;
+}
+
+/* Preserve legacy color behavior; new type classes inherit their color. */
+.heading-h1,
+.heading-h2,
+.heading-h3,
+.heading-h4,
+.heading-h5,
+.heading-h6,
+.body-xl,
+.body-lg,
+.body {
+  color: hsl(var(--foreground));
+}
+
+.subtitle,
+.caption {
+  color: hsl(var(--muted-foreground));
+}
+
+/* H5/H6 are compatibility aliases, not additional Figma heading styles. */
+.heading-h6 {
+  text-transform: uppercase;
+}
+
+.type-emphasized {
+  font-weight: var(--mgt-emphasized-weight, 500);
+}
+
+.font-secondary {
+  font-optical-sizing: none;
+  font-variation-settings: "opsz" 14;
+}

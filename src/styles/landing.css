@@ -1,0 +1,213 @@
+/* Landing-page motion/layout styles; typography uses the shared Figma families.
+   Existing color, button, and motion rules remain unchanged. */
+
+/* ---------------------------------------------------------------- type --- */
+
+.landing-page {
+  font-family: var(--font-primary);
+
+  /* Premium palette matching the main brand system (#5B6CFF vibrant blue / violet) */
+  --lp-primary: #5B6CFF;
+  --lp-primary-2: #4658F6;
+  --lp-accent: #7C5CFF;
+  --lp-accent-2: #9F7BFF;
+  --lp-glow: #6366F1;
+  --lp-gradient-brand: linear-gradient(135deg, #5B6CFF 0%, #7C5CFF 50%, #A855F7 100%);
+}
+
+html.dark .landing-page {
+  --lp-primary: #5B8DFF;
+  --lp-primary-2: #7EA2FF;
+  --lp-accent: #A78BFA;
+  --lp-accent-2: #C4B5FD;
+  --lp-glow: #818CF8;
+  --lp-gradient-brand: linear-gradient(135deg, #4F7CFF 0%, #7A5CFF 50%, #9F7BFF 100%);
+}
+
+.landing-page .lp-display {
+  font-family: var(--font-primary);
+  letter-spacing: 0;
+}
+
+.landing-page .lp-num {
+  font-family: var(--font-secondary);
+}
+
+.landing-page .lp-gradient-text {
+  background: var(--lp-gradient-brand);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---------------------------------------------------- gradient buttons --- */
+
+.landing-page button.lp-btn-primary,
+.landing-page a.lp-btn-primary {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  border: 1px solid transparent;
+  background: var(--lp-gradient-brand);
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: 0 4px 14px 0 rgba(91, 108, 255, 0.35);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+.landing-page button.lp-btn-primary.lp-btn-solid,
+.landing-page a.lp-btn-primary.lp-btn-solid {
+  background: var(--lp-gradient-brand);
+  color: #ffffff;
+}
+
+.landing-page button.lp-btn-primary:hover,
+.landing-page a.lp-btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px -4px rgba(91, 108, 255, 0.5);
+  opacity: 0.95;
+}
+
+.landing-page button.lp-btn-primary:active,
+.landing-page a.lp-btn-primary:active {
+  transform: translateY(0);
+}
+
+.landing-page button.lp-btn-primary.lp-btn-block,
+.landing-page a.lp-btn-primary.lp-btn-block {
+  width: 100%;
+  border-radius: 0.75rem;
+}
+
+@keyframes lp-border-shift {
+  0% {
+    background-position: 0 0, 0% 50%;
+  }
+
+  100% {
+    background-position: 0 0, 300% 50%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .landing-page button.lp-btn-primary,
+  .landing-page a.lp-btn-primary {
+    animation: none;
+    background-position: 0 0, 50% 50%;
+  }
+
+  .landing-page button.lp-btn-primary:hover,
+  .landing-page a.lp-btn-primary:hover {
+    animation: none;
+  }
+}
+
+/* --------------------------------------------------------------- glass --- */
+
+.landing-page .lp-glass-premium {
+  background: linear-gradient(180deg, hsl(var(--card) / 0.9), hsl(var(--card) / 0.65));
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid hsl(var(--border) / 0.6);
+  box-shadow: 0 20px 60px -20px rgba(0, 47, 167, 0.25);
+}
+
+html.dark .landing-page .lp-glass-premium {
+  box-shadow: 0 20px 60px -20px rgba(0, 0, 0, 0.6);
+}
+
+/* ----------------------------------------------------------- hero motion --- */
+
+@keyframes lp-float {
+
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.lp-float {
+  animation: lp-float 6s ease-in-out infinite;
+}
+
+/* ------------------------------------------------------------- map: glow --- */
+
+.lp-marker-glow {
+  filter: drop-shadow(0 0 6px var(--lp-glow)) drop-shadow(0 0 14px rgba(79, 123, 255, 0.35));
+}
+
+.lp-marker-glow-accent {
+  filter: drop-shadow(0 0 6px var(--lp-accent)) drop-shadow(0 0 14px rgba(192, 38, 211, 0.35));
+}
+
+@keyframes lp-pulse-dot {
+
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.35;
+    transform: scale(1.6);
+  }
+}
+
+.lp-pulse-dot {
+  animation: lp-pulse-dot 2s ease-in-out infinite;
+  transform-origin: center;
+}
+
+/* Route line: drawn once on load, then a soft traveling highlight loops
+   along it to read as "live" without redrawing the whole path. */
+@keyframes lp-route-draw {
+  from {
+    stroke-dashoffset: 500;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes lp-route-flow {
+  from {
+    stroke-dashoffset: 40;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.lp-route-line {
+  stroke-dasharray: 500;
+  animation: lp-route-draw 2.2s ease-out forwards;
+}
+
+.lp-route-flow {
+  stroke-dasharray: 10 22;
+  animation: lp-route-flow 1.1s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .lp-float,
+  .lp-pulse-dot,
+  .lp-route-flow {
+    animation: none !important;
+  }
+
+  .lp-route-line {
+    stroke-dashoffset: 0;
+    animation: none !important;
+  }
+}

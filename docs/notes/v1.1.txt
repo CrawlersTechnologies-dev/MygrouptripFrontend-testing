@@ -1,0 +1,41 @@
+================================================================================
+MYGROUPTRIP RELEASE NOTES: v1.1 (AUTH ENHANCEMENTS & GLOBAL-READY ARCHITECTURE)
+================================================================================
+Release Tag: v1.1
+Status: Development
+
+1. Mobile-First Authentication & In-Place Modal
+--------------------------------------------------------------------------------
+- Introduced `AuthModal` in-place authentication dialog to eliminate disruptive
+  full-page redirects during checkout, trip joining, or exploration.
+- 4-Stage State Machine:
+  * PHONE_INPUT: Input number with formatting
+  * OTP_INPUT: 6-digit verification code with resend timer
+  * PROFILE_COMPLETE: Name collection for new users
+  * ACCOUNT_LINKING: Password prompt when conflicting email exists
+- Twilio Verify v2 backend integration with development mock fallbacks.
+
+2. Google Identity Services (GIS) Fix
+--------------------------------------------------------------------------------
+- Fixed issue where Google sign-in clicks were intercepted by a static button
+  overlay placed in front of an invisible Google iframe.
+- Replaced hacky transparent iframe overlay with the official Google-compliant
+  `<GoogleLogin>` button from `@react-oauth/google`.
+- Integrated `setUserBoth()` to ensure Redux store and AuthContext synchronize
+  instantly upon Google token verification.
+- Added `onSuccessCustom` callback so `AuthModal` automatically dismisses and
+  completes pending action (e.g. Join Trip or Book Trip) upon login.
+
+3. Global-First Architecture Decision (ADR-001)
+--------------------------------------------------------------------------------
+- Codified permanent architectural mandate:
+  "India is our initial launch market, not a hard-coded platform assumption."
+- Defined non-negotiable rules for future work:
+  * No hardcoded `+91` calling codes or fixed 10-digit constraints.
+  * No hardcoded `₹` or `INR` in shared components.
+  * Stored monetary values must use minor units (integers) + ISO-4217 code.
+  * Timezone-aware itineraries relative to destination, not IST.
+  * Decoupled payment provider interface (`PaymentGateway`).
+- Implementation is explicitly DEFERRED to v1.2; this serves as an architectural
+  guardrail preventing further hardcoded assumptions.
+================================================================================

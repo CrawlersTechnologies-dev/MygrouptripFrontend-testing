@@ -1,0 +1,430 @@
+@import 'leaflet/dist/leaflet.css';
+@import './styles/typography.css';
+@import './styles/spacing.css';
+@import './styles/responsive-spacing.css';
+@import './styles/radius.css';
+@import './styles/responsive-radius.css';
+@import './styles/components.css';
+@import './styles/color-primitives.css';
+@import './styles/colors.css';
+@import './styles/buttons.css';
+@import './styles/inputs.css';
+@import './styles/icons.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* =========================================================================
+       60–30–10 DESIGN SYSTEM ARCHITECTURE (Single Source of Truth)
+       - 60%–70% DOMINANT: Base canvas, primary backgrounds & pure card surfaces
+         --background (Pure White #FFFFFF), --card (Pure White #FFFFFF)
+       - 30% SECONDARY: Structural elements, charcoal typography, borders, muted surfaces
+         --foreground (Deep Warm Charcoal #2C2C2C), --secondary (Warm Sand #FAF7F2), --muted, --border
+       - 10% ACCENT: High-impact focal points, primary CTAs, category distinction badges
+         --primary / --agency (Brand Coral Orange #FF6039), --community (Fresh Emerald #059669)
+       ========================================================================= */
+    --background: 0 0% 100%;
+    /* #FFFFFF Clean pure white canvas surface (60% - 70% dominant) */
+    --foreground: 0 0% 18%;
+    /* #2D2D2D Official brand charcoal text */
+
+    --card: 0 0% 100%;
+    /* #FFFFFF Pure card surface */
+    --card-foreground: 0 0% 18%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 18%;
+
+    --primary: 12 100% 61%;
+    /* #FF613A Official Brand Coral Accent */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 36 38% 97%;
+    /* #FAF7F2 Official Brand Warm Sand Surface for selective places */
+    --secondary-foreground: 0 0% 18%;
+
+    --muted: 35 32% 93%;
+    /* Warm neutral surface */
+    --muted-foreground: 45 4% 41%;
+    /* #6D6B65 Readable metadata and placeholders */
+
+    --accent: 15 96% 76%;
+    /* #FDA688 Official Brand Soft Peach Accent */
+    --accent-foreground: 0 0% 18%;
+
+    --destructive: 354 100% 68%;
+    /* #FF5A6B Danger */
+    --destructive-foreground: 0 0% 100%;
+
+    --warning: 38 100% 27%;
+    /* #8A5700 Accessible warning text */
+    --warning-foreground: 0 0% 100%;
+
+    --success: 142 71% 45%;
+    /* #22C55E Emerald */
+    --success-foreground: 0 0% 100%;
+
+    --border: 34 24% 88%;
+    /* #EADBCE Warm sand border */
+    --input: 34 24% 88%;
+    --ring: 12 100% 61%;
+    --radius: 0.75rem;
+
+    /* Reusable Tab Active Tokens */
+    --tab-active: #5B42AB;
+    --tab-active-bg: #5B42AB3B;
+    --tab-active-border: #5B42AB;
+
+    /* Typography Font Tokens */
+    --font-primary: var(--font-plus-jakarta-sans, 'Plus Jakarta Sans'), 'Plus Jakarta Sans', Arial, sans-serif;
+    --font-secondary: var(--font-dm-sans, 'DM Sans'), 'DM Sans', Arial, sans-serif;
+    /* Articullare requires its licensed webfont before it can be bundled. */
+    --font-stylized: 'Articullare', var(--font-primary);
+    --font-heading: var(--font-primary);
+    --font-body: var(--font-primary);
+
+    /* Distinct Semantic Category Tokens: Tour Operator vs Community */
+    --agency: 12 100% 61%;
+    /* #FF6039 Brand Orange for Verified Tour Operators / Agencies */
+    --agency-foreground: 0 0% 100%;
+    --community: 158 64% 42%;
+    /* #059669 Fresh Nature Emerald for Peer Community Trips */
+    --community-foreground: 0 0% 100%;
+
+    /* Distinct Semantic Partner Workspace Tokens */
+    --partner: 221 83% 53%;
+    /* #2563EB Professional Royal Cobalt for Partner/Operator Workspace */
+    --partner-foreground: 0 0% 100%;
+    --partner-muted: 221 83% 96%;
+    /* #EFF6FF Soft cobalt tint */
+    --partner-border: 221 83% 85%;
+  }
+
+  html.dark {
+    --background: 0 0% 17%;
+    /* #2C2C2C Deep warm charcoal */
+    --foreground: 34 50% 92%;
+    /* #F6EDE1 Warm cream typography */
+
+    --card: 0 0% 20%;
+    /* #333333 Charcoal card */
+    --card-foreground: 34 50% 92%;
+
+    --popover: 0 0% 20%;
+    --popover-foreground: 34 50% 92%;
+
+    --primary: 13 100% 71%;
+    /* Readable coral #FF856C; buttons use explicit action pairs. */
+    --primary-foreground: 0 0% 18%;
+
+    --secondary: 0 0% 23%;
+    /* #3B3B3B */
+    --secondary-foreground: 34 50% 92%;
+
+    --muted: 0 0% 21%;
+    /* #363636 */
+    --muted-foreground: 30 12% 70%;
+    /* #B0A89F Stone gray */
+
+    --accent: 16 95% 76%;
+    /* #FCA687 Peach */
+    --accent-foreground: 0 0% 17%;
+
+    --destructive: 354 100% 68%;
+    --destructive-foreground: 0 0% 100%;
+
+    --warning: 39 74% 56%;
+    --warning-foreground: 0 0% 18%;
+
+    --success: 142 71% 45%;
+    --success-foreground: 0 0% 100%;
+
+    --border: 0 0% 25%;
+    /* #404040 */
+    --input: 0 0% 25%;
+    --ring: 13 100% 71%;
+
+    --agency: 12 100% 61%;
+    --agency-foreground: 0 0% 100%;
+    --community: 158 64% 42%;
+    --community-foreground: 0 0% 100%;
+
+    --partner: 217 91% 60%;
+    /* #3B82F6 Bright Cobalt for Dark Mode */
+    --partner-foreground: 0 0% 100%;
+    --partner-muted: 222 47% 16%;
+    --partner-border: 217 91% 25%;
+
+    /* Reusable Tab Active Tokens */
+    --tab-active: #9D85EE;
+    --tab-active-bg: #5B42AB3B;
+    --tab-active-border: #9D85EE;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased font-sans;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* Smooth page transition animation */
+.page-transition-wrap {
+  animation: pageFadeIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes pageFadeIn {
+  from {
+    opacity: 0.94;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* Font utility classes are owned by tailwind.config.cjs; do not override them. */
+
+/* Reusable Tab, Filter Pill & Segmented Chip Common CSS */
+.tab-active,
+.tab-pill-active {
+  background-color: var(--tab-active-bg) !important;
+  color: var(--tab-active) !important;
+  border-color: var(--tab-active-border, var(--tab-active)) !important;
+}
+
+.tab-pill-inactive {
+  background-color: hsl(var(--muted) / 0.4);
+  color: hsl(var(--muted-foreground));
+  border-color: hsl(var(--border) / 0.4);
+}
+
+.tab-pill-inactive:hover {
+  background-color: hsl(var(--muted));
+  color: hsl(var(--foreground));
+}
+
+.tab-active-text {
+  color: var(--tab-active) !important;
+}
+
+.tab-active-bg {
+  background-color: var(--tab-active-bg) !important;
+}
+
+.tab-active-border {
+  border-color: var(--tab-active-border, var(--tab-active)) !important;
+}
+
+/* Glassmorphism Utilities */
+.glass {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.08);
+}
+
+html.dark .glass {
+  background: rgba(18, 20, 28, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.4);
+}
+
+/* Scrollbar & Utility Helpers */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scroll-thin::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.scroll-thin::-webkit-scrollbar-thumb {
+  background: rgba(156, 163, 175, 0.4);
+  border-radius: 999px;
+}
+
+/* Custom Leaflet Avatar & Distance Badge Marker Fix */
+.leaflet-div-icon.mgt-custom-avatar-marker,
+.leaflet-div-icon.mgt-custom-distance-badge {
+  background: transparent !important;
+  border: none !important;
+}
+
+/* Cashfree & Razorpay Checkout Layering & Interactivity Fix */
+.razorpay-container,
+.razorpay-backdrop,
+div[class*="razorpay"],
+iframe[name^="razorpay"],
+iframe[src*="razorpay"],
+iframe[id^="razorpay"],
+.cashfree-modal,
+.cashfree-container,
+div[class*="cashfree"],
+div[id*="cashfree"],
+iframe[name*="cashfree"],
+iframe[src*="cashfree"],
+iframe[id*="cashfree"] {
+  z-index: 2147483647 !important;
+  pointer-events: auto !important;
+}
+
+body:has(.razorpay-container) [data-radix-focus-guard],
+body:has(.razorpay-container) [data-radix-popper-content-wrapper],
+body:has(iframe[src*="cashfree"]) [data-radix-focus-guard],
+body:has(iframe[src*="cashfree"]) [data-radix-popper-content-wrapper],
+body:has(div[id*="cashfree"]) [data-radix-focus-guard],
+body:has(div[id*="cashfree"]) [data-radix-popper-content-wrapper] {
+  pointer-events: none !important;
+}
+
+/* One-shot Spark Border / Shimmer Perimeter Beam Animation */
+@keyframes spark-rotate-once {
+  0% {
+    transform: rotate(0deg);
+    opacity: 0;
+  }
+
+  15% {
+    opacity: 1;
+  }
+
+  85% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.spark-border-wrapper {
+  position: relative;
+  border-radius: 1.25rem;
+  padding: 2.5px;
+  overflow: visible;
+}
+
+.spark-border-beam {
+  position: absolute;
+  inset: -150%;
+  background: conic-gradient(from 0deg at 50% 50%,
+      transparent 0deg,
+      transparent 50deg,
+      #5B6CFF 110deg,
+      #38BDF8 145deg,
+      #FFFFFF 180deg,
+      #38BDF8 215deg,
+      #5B6CFF 250deg,
+      transparent 310deg,
+      transparent 360deg);
+  animation: spark-rotate-once 2.6s cubic-bezier(0.4, 0, 0.2, 1) 0.3s forwards;
+  pointer-events: none;
+  z-index: 0;
+  border-radius: 9999px;
+}
+
+@keyframes flightIn {
+  0% {
+    opacity: 0;
+    transform: scale(1.15) translateY(20px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Progressive enhancement for SEO semantic content:
+   Raw server HTML carries complete semantic text, headings, and internal links for crawlers.
+   We visually hide it (.sr-only styles) so visitors never see a flash of raw content or layout shift on initial paint.
+   Upon client hydration, .mgt-hydrated removes it from the layout tree entirely. */
+.seo-semantic-body {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+body.mgt-hydrated .seo-semantic-body {
+  display: none !important;
+}
+
+/* Floating Compare Dock: Responsive clearance for mobile bottom navigation & sticky booking bar */
+.floating-compare-dock {
+  bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px));
+}
+
+@media (min-width: 768px) {
+  .floating-compare-dock {
+    bottom: 1.5rem;
+  }
+}
+
+body[data-booking-bar] .floating-compare-dock {
+  bottom: calc(6.75rem + env(safe-area-inset-bottom, 0px));
+}
+
+@media (min-width: 768px) {
+  body[data-booking-bar] .floating-compare-dock {
+    bottom: 5.5rem;
+  }
+}
+
+/* Sticky Booking Bar: Ensure footer has clearance so copyright/social links are not covered or overlapped */
+body[data-booking-bar] footer[data-testid="app-footer"] {
+  padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+}
+
+/* Sticky Booking Bar: Guaranteed 100% solid opaque background across all viewports and themes */
+.trip-booking-bottom-bar {
+  background-color: #ffffff !important;
+  opacity: 1 !important;
+}
+
+.dark .trip-booking-bottom-bar,
+[data-theme="dark"] .trip-booking-bottom-bar,
+body.dark .trip-booking-bottom-bar {
+  background-color: #0B1220 !important;
+  opacity: 1 !important;
+}
+
+/* Disable and hide bottom navigation interactions during modal/sheet display and dismissal grace window */
+body[data-trip-filters-open] nav[data-testid="public-bottom-nav"],
+body[data-nav-blocked] nav[data-testid="public-bottom-nav"],
+body[data-sheet-open] nav[data-testid="public-bottom-nav"],
+body[data-scroll-locked] nav[data-testid="public-bottom-nav"],
+body:has([role="dialog"][data-state="open"]) nav[data-testid="public-bottom-nav"],
+body:has([role="dialog"]:not([data-state="closed"])) nav[data-testid="public-bottom-nav"] {
+  pointer-events: none !important;
+  visibility: hidden !important;
+  user-select: none !important;
+}

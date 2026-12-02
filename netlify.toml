@@ -1,0 +1,15 @@
+# Test deploy only. Production is not hosted on Netlify.
+[build]
+  command = "npm run build"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Same-origin proxy to the live API, so the browser has no CORS problem and the
+# login cookie is stored on the Netlify domain. Pair with
+# NEXT_PUBLIC_BROWSER_API_BASE=/mgt-api in the site's environment variables.
+[[redirects]]
+  from = "/mgt-api/*"
+  to = "https://api.mygrouptrip.in/api/:splat"
+  status = 200
+  force = true

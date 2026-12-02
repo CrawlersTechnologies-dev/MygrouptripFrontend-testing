@@ -1,0 +1,58 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "useDefineForClassFields": true,
+    "lib": [
+      "ES2020",
+      "DOM",
+      "DOM.Iterable"
+    ],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "jsx": "react-jsx",
+    /* JS & TS Interop */
+    "strict": false,
+    "allowJs": true,
+    "checkJs": false,
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "forceConsistentCasingInFileNames": true,
+    "incremental": true,
+    /* Next.js */
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ],
+    /* Path Aliases — ~1050 `@/` imports across 238 files depend on this */
+    "paths": {
+      "@/*": [
+        "./src/*"
+      ]
+    },
+    /* Next's build auto-injects `strictNullChecks: true`. That contradicts
+       `strict: false` above and surfaces ~25 pre-existing type errors in
+       code this migration has not touched. Pinned to false to match the
+       Vite project's actual type strictness (Vite never type-checked at
+       build time). Tightening this is separate work — see the Phase 2 exit
+       notes; it must not be conflated with the framework swap. */
+    "strictNullChecks": false
+  },
+  "include": [
+    "next-env.d.ts",
+    "src",
+    "e2e",
+    "tests",
+    "playwright.config.ts",
+    ".next/types/**/*.ts",
+    ".next/dev/types/**/*.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    ".next"
+  ]
+}

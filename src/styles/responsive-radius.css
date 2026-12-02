@@ -1,0 +1,31 @@
+/* MGT / Radius / Responsive — opt-in semantic roles.
+ * The eight raw radius tokens remain fixed. Figma selects Mobile / Tablet /
+ * Desktop manually; CSS uses the existing md (768px) and xl (1280px) boundaries.
+ * No selectors restyle existing components or buttons. */
+:root {
+  --mgt-radius-card: var(--mgt-radius-sm);
+  --mgt-radius-panel: var(--mgt-radius-md);
+  --mgt-radius-dialog: var(--mgt-radius-lg);
+  --mgt-radius-control: var(--mgt-radius-sm);
+  --mgt-radius-pill: var(--mgt-radius-full);
+}
+
+@media (min-width: 768px) {
+  :root {
+    --mgt-radius-card: var(--mgt-radius-md);
+    --mgt-radius-panel: var(--mgt-radius-lg);
+    --mgt-radius-dialog: var(--mgt-radius-xl);
+    --mgt-radius-control: var(--mgt-radius-sm);
+    --mgt-radius-pill: var(--mgt-radius-full);
+  }
+}
+
+@media (min-width: 1280px) {
+  :root {
+    --mgt-radius-card: var(--mgt-radius-lg);
+    --mgt-radius-panel: var(--mgt-radius-xl);
+    --mgt-radius-dialog: var(--mgt-radius-2xl);
+    --mgt-radius-control: var(--mgt-radius-sm);
+    --mgt-radius-pill: var(--mgt-radius-full);
+  }
+}

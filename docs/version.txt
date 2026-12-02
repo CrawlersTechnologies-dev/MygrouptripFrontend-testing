@@ -1,0 +1,9 @@
+MyGroupTrip
+Current Version: v1.1
+
+Release Status: Development
+
+Version History:
+v1.0 - Initial stable platform foundation (Travel Agency marketplace, community trips, live chat, convoy tracking, settlement lifecycles)
+v1.1 - Mobile-first OTP authentication, Google Identity Services login, in-place auth modal, and Global-Ready Architecture specification (ADR-001)
+v1.2 - [PLANNED] Global localization implementation (Country Registry, Currency & minor units, International E.164 phone selector, Payment provider abstraction)

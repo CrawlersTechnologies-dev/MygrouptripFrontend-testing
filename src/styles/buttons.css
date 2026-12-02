@@ -1,0 +1,37 @@
+/* Exact light-mode Buttons specimens; contrast exceptions are documented. */
+.mgt-button { cursor: pointer; text-decoration: none; border-color: transparent; }
+.mgt-button:focus-visible, .btn:focus-visible { outline: 2px solid var(--color-border-focus); outline-offset: 3px; }
+.mgt-button-primary, .btn-primary, .btn-agency, .btn-tour-operator { background: var(--color-action-primary); color: var(--color-action-primary-foreground); border-color: var(--color-action-primary-border); }
+.mgt-button-primary:hover, .btn-primary:hover, .btn-agency:hover, .btn-tour-operator:hover { background: var(--color-action-primary-hover); color: var(--color-action-primary-hover-foreground); filter: none; }
+.mgt-button-primary:hover { box-shadow: 0 8px 11px rgb(255 97 58 / 20%); }
+.mgt-button-primary:active, .btn-primary:active, .btn-agency:active, .btn-tour-operator:active { background: var(--color-action-primary-pressed); color: var(--color-action-primary-pressed-foreground); filter: none; }
+.mgt-button-primary:active { box-shadow: none; }
+.mgt-button-secondary, .btn-secondary { background: var(--color-action-secondary); color: var(--color-action-secondary-foreground); border-color: var(--color-action-secondary-border); }
+.mgt-button-secondary:hover, .btn-secondary:hover { background: var(--color-action-secondary-hover); color: var(--color-action-secondary-hover-foreground); }
+.mgt-button-secondary:active, .btn-secondary:active { background: var(--color-action-secondary-pressed); color: var(--color-action-secondary-pressed-foreground); }
+.mgt-button-soft { background: var(--color-action-soft); color: var(--color-action-soft-foreground); }
+.mgt-button-soft:hover { background: var(--color-action-soft-hover); }
+.mgt-button-soft:active { background: var(--color-action-soft-pressed); }
+.mgt-button-outline, .btn-outline { background: var(--color-action-outline); color: var(--color-action-outline-foreground); border-color: var(--color-action-outline-border); }
+.mgt-button-outline:hover, .btn-outline:hover { background: var(--color-action-subtle-hover); color: var(--color-action-subtle-hover-foreground); border-color: var(--color-action-subtle-hover-foreground); }
+.mgt-button-outline:active, .btn-outline:active { background: var(--color-action-subtle-hover); color: var(--color-action-subtle-hover-foreground); border-color: var(--color-action-subtle-hover-foreground); }
+.mgt-button-ghost, .btn-ghost { background: transparent; color: var(--color-text-primary); }
+.mgt-button-ghost:hover, .btn-ghost:hover { background: var(--color-action-ghost-hover); color: var(--color-action-subtle-hover-foreground); }
+.mgt-button-ghost:active, .btn-ghost:active { background: var(--color-action-ghost-hover); color: var(--color-action-subtle-hover-foreground); }
+.mgt-button-link { background: transparent; color: var(--color-action-link-foreground); }
+.mgt-button-link:hover { background: var(--color-action-subtle-hover); color: var(--color-action-subtle-hover-foreground); }
+.mgt-button-link:active { background: var(--color-action-subtle-pressed); color: var(--color-action-subtle-pressed-foreground); }
+.mgt-button-destructive, .btn-danger { background: var(--color-action-destructive); color: var(--color-action-destructive-foreground); border-color: var(--color-action-destructive-border); }
+.mgt-button-destructive:hover, .btn-danger:hover { background: var(--color-action-destructive-hover); filter: none; }
+.mgt-button-destructive:active, .btn-danger:active { background: var(--color-action-destructive-pressed); filter: none; }
+.mgt-button:is(:disabled, [aria-disabled="true"]):not([data-loading="true"]), .btn:is(:disabled, [aria-disabled="true"]) {
+  opacity: var(--color-action-disabled-opacity);
+  filter: none;
+  box-shadow: none;
+  transform: none;
+  cursor: not-allowed;
+}
+.mgt-button:is(:disabled, [aria-disabled="true"]), .btn:is(:disabled, [aria-disabled="true"]) { pointer-events: none; }
+/* Loading is not the faded disabled state: retain the selected active pair. */
+.mgt-button[data-loading="true"] { cursor: wait; }
+@media (pointer: coarse) { [data-mgt-button] { min-height: 44px; } }

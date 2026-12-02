@@ -1,0 +1,102 @@
+/* Reusable MGT form controls. Opt in with variant="mgt" on the shared inputs.
+ * Geometry follows the login design; all colours, spacing and radii use MGT tokens.
+ * Input focus is border-only, as requested. Button focus is not changed. */
+:root {
+  --mgt-input-height: 46px;
+  --mgt-otp-slot-height: 40px;
+  --mgt-country-code-width: 68px;
+}
+
+.mgt-field { display: flex; min-width: 0; flex-direction: column; gap: var(--mgt-space-02); }
+.mgt-field-compact { gap: var(--mgt-space-01); }
+.mgt-field-label { color: var(--color-text-primary); }
+.mgt-field-feedback { display: flex; flex-direction: column; gap: var(--mgt-space-01); min-width: 0; width: 100%; }
+.mgt-field-error { display: flex; align-items: flex-start; gap: var(--mgt-space-01); color: var(--color-status-error); }
+/* Error feedback keeps its semantic colour, not the legacy muted caption colour. */
+.mgt-field-error.caption { color: var(--color-status-error); }
+.mgt-field-error > span:last-child { min-width: 0; overflow-wrap: anywhere; }
+/* Preserve the supplied Figma SVG geometry; currentColor follows MGT theme tokens. */
+.mgt-field-error-icon { flex: 0 0 20px; width: 20px; height: 20px; background-color: currentColor; mask: url('/assets/design-system/error.svg') center / contain no-repeat; }
+.mgt-input-control { position: relative; min-width: 0; }
+.mgt-input {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  height: var(--mgt-input-height);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--mgt-radius-md);
+  padding: var(--mgt-space-03);
+  background: transparent;
+  color: var(--color-text-primary);
+  box-shadow: none;
+  transition: border-color .15s;
+}
+.mgt-input::placeholder { color: var(--color-text-secondary); opacity: 1; }
+.mgt-input:focus-visible { border-color: var(--color-border-control); outline-width: 0; outline-style: none; box-shadow: none; }
+.mgt-input[aria-invalid="true"] { border-color: var(--color-status-error); color: var(--color-status-error); }
+.mgt-input[aria-invalid="true"]::placeholder { color: var(--color-status-error); }
+.mgt-input-control:has(.mgt-input[aria-invalid="true"]) .mgt-input-country { color: var(--color-status-error); }
+.mgt-input:disabled { opacity: .5; cursor: not-allowed; }
+.mgt-input-with-password { padding-right: var(--mgt-space-09); }
+.mgt-input-with-phone { padding-left: var(--mgt-space-11); }
+.mgt-input-country {
+  position: absolute; top: 1px; left: var(--mgt-space-02);
+  display: flex; align-items: center; justify-content: space-between; gap: var(--mgt-space-01);
+  width: var(--mgt-country-code-width); height: calc(var(--mgt-input-height) - 2px);
+  padding: var(--mgt-space-01); background: transparent; color: var(--color-text-secondary);
+  border: 1px solid transparent; border-radius: var(--mgt-radius-sm);
+}
+.mgt-input-country-value { white-space: nowrap; }
+.mgt-input-country > svg { flex: 0 0 12px; }
+.mgt-input-country-selector { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.mgt-input-country:has(select:focus-visible) { border-color: var(--color-border-control); }
+.mgt-input-country:has(select:disabled) { opacity: .5; }
+.mgt-input-country-selector:disabled { cursor: not-allowed; }
+.mgt-input-control .mgt-input-reveal {
+  position: absolute; right: 0; top: 1px; width: 44px; height: 44px;
+  display: flex; align-items: center; justify-content: center; border-radius: var(--mgt-radius-md);
+}
+.mgt-input-reveal .mgt-icon { position: absolute; right: 11px; top: calc(50% + .5px); transform: translateY(-50%); }
+.mgt-input-control:has(.mgt-input[aria-invalid="true"]) .mgt-input-reveal { color: var(--color-status-error); }
+
+.mgt-otp { width: 100%; max-width: 300px; min-width: 0; }
+.mgt-otp-feedback { max-width: 300px; }
+.mgt-otp:has(input:disabled) { opacity: .5; }
+.mgt-otp-group { display: grid; width: 100%; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--mgt-space-03); }
+.mgt-otp-slot {
+  position: relative; display: flex; align-items: center; justify-content: center;
+  width: 100%; height: var(--mgt-otp-slot-height);
+  border: .8px solid var(--color-border-strong); border-radius: var(--mgt-radius-md);
+  background: var(--color-action-ghost-hover); color: var(--color-text-primary);
+  outline-width: 0; outline-style: none; box-shadow: none; transition: border-color .15s;
+}
+.mgt-otp-slot[data-active="true"] { border-color: var(--color-border-control); outline-width: 0; outline-style: none; box-shadow: none; }
+.mgt-otp:has(input[aria-invalid="true"]) .mgt-otp-slot { border-color: var(--color-status-error); color: var(--color-status-error); }
+@media (max-width: 379px) { .mgt-otp-group { gap: var(--mgt-space-01); } }
+@media (prefers-reduced-motion: reduce) { .mgt-input, .mgt-otp-slot { transition: none; } }
+
+/* Phone number and country selector form one bordered control. */
+.mgt-input-control:has(> .mgt-input-with-phone) {
+  min-height: var(--mgt-input-height);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--mgt-radius-md);
+}
+.mgt-input-control > .mgt-input-with-phone {
+  height: calc(var(--mgt-input-height) - 2px);
+  border: 0;
+}
+.mgt-input-control:has(> .mgt-input-with-phone):focus-within {
+  border-color: var(--color-border-control);
+}
+.mgt-input-control:has(> .mgt-input-with-phone[aria-invalid="true"]) {
+  border-color: var(--color-status-error);
+}
+.mgt-input-control:has(> .mgt-input-with-phone) .mgt-input-country {
+  top: 0;
+  border-radius: 0;
+  border-right-color: var(--color-border-default);
+}
+.mgt-input-control:has(> .mgt-input-with-phone) .mgt-input-country:has(select:focus-visible) {
+  border-color: transparent;
+  border-right-color: var(--color-border-default);
+}
