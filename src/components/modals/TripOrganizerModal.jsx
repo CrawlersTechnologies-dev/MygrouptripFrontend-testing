@@ -81,7 +81,7 @@ export default function TripOrganizerModal({
       api
         .get("/trips/explore")
         .then((res) => {
-          const list = Array.isArray(res?.data) ? res.data : res?.data?.trips || [];
+          const list = Array.isArray(res?.data) ? res.data : res?.data?.items || res?.data?.trips || [];
           const found = list.filter((t) => {
             const tName = (
               t.host_display_name ||

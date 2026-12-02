@@ -18,7 +18,7 @@ export const fetchTripsThunk = createAsyncThunk(
 
     try {
       const { data } = await api.get("/trips");
-      return Array.isArray(data) ? data : data?.trips || [];
+      return Array.isArray(data) ? data : data?.items || data?.trips || [];
     } catch (err) {
       return rejectWithValue(err?.response?.data || err.message);
     }

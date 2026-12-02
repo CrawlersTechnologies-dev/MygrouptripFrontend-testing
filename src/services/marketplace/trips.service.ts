@@ -301,7 +301,7 @@ export const tripsService = {
       try {
         const endpoint = qs ? `/trips/explore?${qs}` : "/trips/explore";
         const res = await api.get(endpoint);
-        const list = Array.isArray(res?.data) ? res.data : (res?.data?.trips || []);
+        const list = Array.isArray(res?.data) ? res.data : (res?.data?.items || res?.data?.trips || res?.data?.data || []);
         const normalized = list
           .map((item: any) => normalizeTrip(item))
           .filter((item: MarketplaceTrip) => (params?.includeCompleted ? true : isActiveDeparture(item)));
