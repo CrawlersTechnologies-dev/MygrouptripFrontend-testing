@@ -153,9 +153,9 @@ export default function HomeTripCard({ trip, isCommunity = false, nearLabel = ""
         />
         <span className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-black/35 to-transparent" aria-hidden="true" />
         <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
-          {duration && <span className="rounded-lg bg-white px-2 py-1 text-xs font-extrabold text-slate-900">{duration}</span>}
+          {duration && <span className="rounded-lg bg-white px-2 py-1 text-xs font-semibold text-slate-900">{duration}</span>}
           {!isCommunity && offerPct > 0 ? (
-            <span className="rounded-lg bg-emerald-600 px-2 py-1 text-xs font-extrabold text-white">{offerPct}% off</span>
+            <span className="rounded-lg bg-emerald-600 px-2 py-1 text-xs font-semibold text-white">{offerPct}% off</span>
           ) : null}
         </div>
         <div className="absolute right-3 top-3 flex gap-1.5">
@@ -182,10 +182,10 @@ export default function HomeTripCard({ trip, isCommunity = false, nearLabel = ""
           </>
         )}
         {isCommunity && (
-          <span className="absolute bottom-2.5 left-3 flex items-center gap-1 rounded-lg bg-indigo-600 px-2 py-1 text-xs font-extrabold text-white"><Users2 className="h-3.5 w-3.5" aria-hidden="true" />Free to join</span>
+          <span className="absolute bottom-2.5 left-3 flex items-center gap-1 rounded-lg bg-indigo-600 px-2 py-1 text-xs font-semibold text-white"><Users2 className="h-3.5 w-3.5" aria-hidden="true" />Free to join</span>
         )}
         {!isCommunity && seatsLeft != null && seatsLeft > 0 && seatsLeft <= 10 && (
-          <span className="absolute bottom-2.5 right-3 rounded-lg bg-[#FF5A2C] px-2 py-1 text-xs font-extrabold text-white">{seatsLeft} seats left</span>
+          <span className="absolute bottom-2.5 right-3 rounded-lg bg-[#FF5A2C] px-2 py-1 text-xs font-semibold text-white">{seatsLeft} seats left</span>
         )}
       </div>
 
@@ -194,31 +194,31 @@ export default function HomeTripCard({ trip, isCommunity = false, nearLabel = ""
           {organizerPic ? (
             <img src={organizerPic} alt="" className="h-7 w-7 shrink-0 rounded-full object-cover ring-1 ring-slate-200" />
           ) : (
-            <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-slate-100 text-xs font-extrabold text-slate-600">{organizerName.charAt(0).toUpperCase()}</span>
+            <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-slate-100 text-xs font-semibold text-slate-600">{organizerName.charAt(0).toUpperCase()}</span>
           )}
           <span className="min-w-0 flex-1">
-            <span className="block truncate text-[13px] font-bold text-slate-800">{organizerName}</span>
-            <span className={`flex items-center gap-1 text-[11px] font-bold ${badge.kind === "company" ? "text-sky-700" : badge.kind === "individual-verified" ? "text-emerald-700" : "text-indigo-700"}`}>
+            <span className="block truncate text-[13px] font-medium text-slate-800">{organizerName}</span>
+            <span className={`flex items-center gap-1 text-[11px] font-medium ${badge.kind === "company" ? "text-sky-700" : badge.kind === "individual-verified" ? "text-emerald-700" : "text-indigo-700"}`}>
               {badge.kind === "individual" ? <UserRound className="h-3.5 w-3.5" aria-hidden="true" /> : <BadgeCheck className="h-3.5 w-3.5" aria-hidden="true" />}
               {badge.label}
             </span>
           </span>
         </button>
 
-        <h3 className="text-[17px] font-extrabold leading-snug line-clamp-2"><Link to={url} className="text-slate-900 hover:text-[#E8481C]">{title}</Link></h3>
+        <h3 className="text-[15px] font-semibold leading-snug line-clamp-2 sm:text-base"><Link to={url} className="text-slate-900 hover:text-[#E8481C]">{title}</Link></h3>
 
         <div className="flex flex-wrap gap-x-3 gap-y-1 text-[13px] font-semibold text-slate-600">
           <span className="flex items-center gap-1"><MapPin className="h-3.5 w-3.5 text-[#FF5A2C]" aria-hidden="true" />{location}</span>
           {date && <span className="flex items-center gap-1"><CalendarDays className="h-3.5 w-3.5 text-[#FF5A2C]" aria-hidden="true" />{date}</span>}
         </div>
-        {nearLabel && <span className="self-start rounded-md bg-amber-50 px-2 py-0.5 text-[11px] font-bold text-amber-800">{nearLabel}</span>}
+        {nearLabel && <span className="self-start rounded-md bg-amber-50 px-2 py-0.5 text-[11px] font-medium text-amber-800">{nearLabel}</span>}
 
         {capacity > 0 && (
           <div>
             <div className="h-1.5 overflow-hidden rounded-full bg-slate-100">
               <div className={`h-full rounded-full ${isCommunity ? "bg-indigo-500" : "bg-[#FF5A2C]"}`} style={{ width: `${fill}%` }} />
             </div>
-            <p className="mt-1 text-xs font-bold text-slate-500">
+            <p className="mt-1 text-xs font-medium text-slate-500">
               {joined} of {capacity} {isCommunity ? "joined" : "seats booked"}
               {isCommunity && seatsLeft != null && seatsLeft > 0 ? ` · ${seatsLeft} spots left` : ""}
             </p>
@@ -228,8 +228,8 @@ export default function HomeTripCard({ trip, isCommunity = false, nearLabel = ""
         <div className="mt-auto flex items-end justify-between border-t border-dashed border-slate-200 pt-3">
           {isCommunity ? (
             <>
-              <span className="flex flex-col"><span className="text-xs font-semibold text-slate-500">Joining fee</span><span className="text-xl font-extrabold text-emerald-700">Free</span></span>
-              <Link to={url} className="rounded-xl bg-indigo-600 px-4 py-2 text-sm font-extrabold text-white hover:bg-indigo-700">Join trip</Link>
+              <span className="flex flex-col"><span className="text-xs font-semibold text-slate-500">Joining fee</span><span className="text-lg font-semibold text-emerald-700">Free</span></span>
+              <Link to={url} className="rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700">Join trip</Link>
             </>
           ) : (
             <>
@@ -237,9 +237,9 @@ export default function HomeTripCard({ trip, isCommunity = false, nearLabel = ""
                 <span className="text-xs font-semibold text-slate-500">
                   per person{offerPct > 0 && <span className="ml-1.5 text-slate-400 line-through">₹{original.toLocaleString("en-IN")}</span>}
                 </span>
-                <span className="text-[22px] font-extrabold">{price > 0 ? `₹${price.toLocaleString("en-IN")}` : "See price"}</span>
+                <span className="text-[19px] font-semibold">{price > 0 ? `₹${price.toLocaleString("en-IN")}` : "See price"}</span>
               </span>
-              <Link to={url} className="shrink-0 whitespace-nowrap text-sm font-extrabold text-[#E8481C] hover:text-[#B93A14]">View itinerary →</Link>
+              <Link to={url} className="shrink-0 whitespace-nowrap text-sm font-semibold text-[#E8481C] hover:text-[#B93A14]">View itinerary →</Link>
             </>
           )}
         </div>

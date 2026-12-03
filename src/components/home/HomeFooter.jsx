@@ -19,9 +19,6 @@ const COLUMNS = [
       ["Events", "/events"],
       ["Adventure Trips", "/adventure-trips"],
       ["Weekend Trips", "/weekend-trips"],
-      ["Trekking Trips", "/trekking-trips"],
-      ["Road Trips", "/road-trips"],
-      ["Holiday Packages", "/holiday-packages"],
     ],
   },
   {
@@ -88,7 +85,7 @@ export default function HomeFooter() {
             })}
           </div>
           <div className="flex flex-col gap-1.5 text-sm">
-            <span className="font-extrabold text-slate-900">For partners</span>
+            <span className="font-semibold text-slate-900">For partners</span>
             <a href={partnerUrl} className="hover:text-[#E8481C]">Become a partner</a>
             <a href={`${partnerUrl}/login`} className="hover:text-[#E8481C]">Partner login</a>
             <Link to="/operator-terms" className="hover:text-[#E8481C]">Partner agreement</Link>
@@ -96,7 +93,7 @@ export default function HomeFooter() {
         </div>
         {COLUMNS.map((col) => (
           <nav key={col.title} aria-label={col.title} className="flex flex-col gap-2 text-sm">
-            <span className="mb-1 font-extrabold text-slate-900">{col.title}</span>
+            <span className="mb-1 font-semibold text-slate-900">{col.title}</span>
             {col.links.map(([label, to]) => (
               <Link key={to} to={to} className="hover:text-[#E8481C]">{label}</Link>
             ))}

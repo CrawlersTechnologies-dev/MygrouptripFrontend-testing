@@ -15,7 +15,8 @@ const TABS = [
   { label: "Packages", href: "/trips", icon: Compass, testId: "public-bottom-packages" },
   { label: "Community", href: "/community-trips", icon: Users2, testId: "public-bottom-community" },
   { label: "My Trips", href: "/user/trips", icon: Luggage, testId: "public-bottom-my-trips", requiresAuth: true },
-  { label: "Profile", href: "/user/profile", icon: User, testId: "public-bottom-profile", requiresAuth: true },
+  // Account opens the header's menu sheet (profile + all links in one place).
+  { label: "Account", href: "/user/profile", icon: User, testId: "public-bottom-profile", opensMenu: true },
 ];
 
 const isTabActive = (pathname, href) => {
@@ -179,6 +180,28 @@ export default function PublicBottomNav({ withSpacer = true }) {
           {TABS.map((tab) => {
             const active = isTabActive(pathname, tab.href);
             const guestTab = tab.requiresAuth && !user;
+            if (tab.opensMenu) {
+              return (
+                <li key={tab.href} className="flex flex-1">
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      if (isNavInteractionBlocked()) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        return;
+                      }
+                      window.dispatchEvent(new CustomEvent("mgt:open-menu"));
+                    }}
+                    data-testid={tab.testId}
+                    aria-label="Account and menu"
+                    className={itemClass}
+                  >
+                    <TabContent tab={tab} active={active} />
+                  </button>
+                </li>
+              );
+            }
             return (
               <li key={tab.href} className="flex flex-1">
                 {guestTab ? (

@@ -138,3 +138,36 @@ export function CategoryIllustration({ name, size = 48 }) {
     </svg>
   );
 }
+
+/*
+ * 3D category icons (Cleartrip-style): a soft coloured disc with a 3D object
+ * sitting on it. Images are Microsoft Fluent Emoji 3D (MIT, see
+ * public/images/categories/LICENSE-fluent-emoji.txt).
+ */
+const DISC = {
+  packages: "from-sky-100 to-sky-300",
+  community: "from-violet-100 to-violet-300",
+  events: "from-rose-100 to-rose-300",
+  adventures: "from-amber-100 to-orange-300",
+  weekend: "from-cyan-100 to-teal-300",
+};
+
+export function Category3D({ name, size = 56 }) {
+  return (
+    <span
+      className={`relative inline-grid shrink-0 place-items-center rounded-full bg-gradient-to-br shadow-[inset_0_-4px_8px_rgba(15,23,42,0.10)] ${DISC[name] || DISC.packages}`}
+      style={{ width: size, height: size }}
+      aria-hidden="true"
+    >
+      <img
+        src={`/images/categories/${name}.png`}
+        alt=""
+        width={Math.round(size * 0.86)}
+        height={Math.round(size * 0.86)}
+        loading="eager"
+        className="drop-shadow-[0_6px_8px_rgba(15,23,42,0.22)]"
+        style={{ width: size * 0.86, height: size * 0.86, transform: "translateY(-6%)" }}
+      />
+    </span>
+  );
+}

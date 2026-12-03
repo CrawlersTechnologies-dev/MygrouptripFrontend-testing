@@ -1,3 +1,4 @@
+import { createPortal } from "react-dom";
 import React, { useEffect, useRef, useState } from "react";
 import { useSelector } from "react-redux";
 import { usePathname } from "next/navigation";
@@ -90,7 +91,7 @@ export function CountryPicker({ compact = false, dropUp = false }) {
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-label={`Country and currency: ${current.name}, ${current.currency}`}
-        className="flex h-10 items-center gap-2 whitespace-nowrap rounded-xl border border-slate-200 bg-white px-3 text-sm font-bold text-slate-800 hover:border-[#FF5A2C]"
+        className="flex h-10 items-center gap-2 whitespace-nowrap rounded-xl border border-slate-200 bg-white px-3 text-sm font-medium text-slate-800 hover:border-[#FF5A2C]"
       >
         <Flag code={current.code} />
         {compact ? current.symbol : `${current.code} · ${current.symbol} ${current.currency}`}
@@ -112,7 +113,7 @@ export function CountryPicker({ compact = false, dropUp = false }) {
               >
                 <Flag code={c.code} />
                 <span className="flex-1">{c.name} · {c.currency}</span>
-                {!c.live && <span className="text-[10px] font-extrabold uppercase tracking-wide">Soon</span>}
+                {!c.live && <span className="text-[10px] font-semibold uppercase tracking-wide">Soon</span>}
               </button>
             </li>
           ))}
@@ -145,6 +146,11 @@ export default function HomeHeader() {
     setPartnersOpen(false);
   }, [pathname]);
   useEffect(() => {
+    const open = () => setMenuOpen(true);
+    window.addEventListener("mgt:open-menu", open);
+    return () => window.removeEventListener("mgt:open-menu", open);
+  }, []);
+  useEffect(() => {
     if (!menuOpen) return undefined;
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
@@ -164,7 +170,7 @@ export default function HomeHeader() {
           {USER_LINKS.map((l) => (
             <Link key={l.to} to={l.to} aria-current={isActive(pathname, l.to) ? "page" : undefined} className={`flex items-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 py-2 text-sm font-semibold xl:px-3 ${isActive(pathname, l.to) ? "bg-orange-50 text-[#E8481C]" : "text-slate-700 hover:bg-slate-50 hover:text-slate-900"}`}>
               {l.label}
-              {l.isNew && <span className="rounded-md bg-[#FF5A2C] px-1.5 py-0.5 text-[10px] font-extrabold text-white">NEW</span>}
+              {l.isNew && <span className="rounded-md bg-[#FF5A2C] px-1.5 py-0.5 text-[10px] font-semibold text-white">NEW</span>}
             </Link>
           ))}
           <span className="mx-2 h-6 w-px bg-slate-200" aria-hidden="true" />
@@ -183,10 +189,10 @@ export default function HomeHeader() {
                 {PARTNER_LINKS.map((p) => (
                   <a key={p.label} href={`${partnerUrl}${p.path}`} className="flex items-center gap-3 rounded-xl p-2.5 hover:bg-orange-50">
                     <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-orange-50 text-[#FF5A2C]"><p.icon className="h-5 w-5" aria-hidden="true" /></span>
-                    <span className="flex flex-col"><span className="text-sm font-extrabold text-slate-900">{p.label}</span><span className="text-xs text-slate-500">{p.text}</span></span>
+                    <span className="flex flex-col"><span className="text-sm font-semibold text-slate-900">{p.label}</span><span className="text-xs text-slate-500">{p.text}</span></span>
                   </a>
                 ))}
-                <a href={`${partnerUrl}/login`} className="mt-1 flex items-center gap-2 rounded-xl border-t border-slate-100 px-3 pb-1.5 pt-3 text-sm font-bold text-slate-700 hover:text-[#E8481C]">
+                <a href={`${partnerUrl}/login`} className="mt-1 flex items-center gap-2 rounded-xl border-t border-slate-100 px-3 pb-1.5 pt-3 text-sm font-medium text-slate-700 hover:text-[#E8481C]">
                   <LogIn className="h-4 w-4" aria-hidden="true" /> Partner login
                 </a>
               </div>
@@ -194,33 +200,44 @@ export default function HomeHeader() {
           </div>
         </nav>
         <span className="flex-1" />
-        <div className="hidden sm:block"><CountryPicker /></div>
-        <div className="sm:hidden"><CountryPicker compact /></div>
+        <div className="hidden md:block"><CountryPicker /></div>
         <button
           type="button"
           onClick={planTrip}
-          className="hidden h-10 items-center gap-1.5 whitespace-nowrap rounded-xl border-[1.5px] border-[#FF5A2C] px-3.5 text-sm font-extrabold text-[#E8481C] hover:bg-orange-50 md:flex"
+          className="hidden h-10 items-center gap-1.5 whitespace-nowrap rounded-xl border-[1.5px] border-[#FF5A2C] px-3.5 text-sm font-semibold text-[#E8481C] hover:bg-orange-50 md:flex"
         >
           <Plus className="h-4 w-4" aria-hidden="true" /> Plan a trip
         </button>
         {user && <NotificationBell />}
-        <ProfileMenu
-          user={user}
-          onSignIn={() => openAuthModal({ intent: "LOGIN" })}
-          onSignOut={() => typeof logout === "function" && logout("/")}
-        />
+        {/* Phones: one Login button here; account + menu live behind the bottom nav's Account tab. */}
+        {!user && (
+          <button
+            type="button"
+            onClick={() => openAuthModal({ intent: "LOGIN" })}
+            className="h-9 rounded-full border-[1.5px] border-slate-900 px-4 text-sm font-semibold text-slate-900 md:hidden"
+          >
+            Login
+          </button>
+        )}
+        <div className="hidden md:block">
+          <ProfileMenu
+            user={user}
+            onSignIn={() => openAuthModal({ intent: "LOGIN" })}
+            onSignOut={() => typeof logout === "function" && logout("/")}
+          />
+        </div>
         <button
           type="button"
           onClick={() => setMenuOpen(true)}
           aria-label="Open menu"
           aria-expanded={menuOpen}
-          className="grid h-10 w-10 place-items-center rounded-xl border border-slate-200 text-slate-800 lg:hidden"
+          className="hidden h-10 w-10 place-items-center rounded-xl border border-slate-200 text-slate-800 md:grid lg:hidden"
         >
           <Menu className="h-5 w-5" aria-hidden="true" />
         </button>
       </div>
 
-      {menuOpen && (
+      {menuOpen && typeof document !== "undefined" && createPortal(
         <div className="fixed inset-0 z-[100] lg:hidden" role="dialog" aria-modal="true" aria-label="Menu">
           <button type="button" aria-label="Close menu" className="absolute inset-0 h-full w-full bg-slate-900/50 backdrop-blur-sm" onClick={() => setMenuOpen(false)} />
           <div className="absolute inset-y-0 right-0 flex w-[86%] max-w-[340px] flex-col bg-white shadow-2xl animate-[slideIn_240ms_cubic-bezier(.2,.8,.2,1)]">
@@ -232,37 +249,69 @@ export default function HomeHeader() {
               </button>
             </div>
             <nav aria-label="Main" className="flex-1 overflow-y-auto p-3">
+              {user ? (
+                <div className="mb-2 rounded-2xl bg-slate-50 p-3">
+                  <div className="flex items-center gap-3">
+                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#FF5A2C] text-sm font-semibold text-white">
+                      {String(user.name || "T").trim().charAt(0).toUpperCase()}
+                    </span>
+                    <span className="min-w-0">
+                      <span className="block truncate text-[15px] font-semibold text-slate-900">{user.name || "Traveller"}</span>
+                      <span className="block truncate text-xs text-slate-500">{user.email || user.phone || ""}</span>
+                    </span>
+                  </div>
+                  <div className="mt-3 grid grid-cols-2 gap-2">
+                    <Link to="/user/profile" className="flex h-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-sm font-medium text-slate-800">My account</Link>
+                    <Link to="/user/trips" className="flex h-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-sm font-medium text-slate-800">My trips</Link>
+                  </div>
+                </div>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => { setMenuOpen(false); openAuthModal({ intent: "LOGIN" }); }}
+                  className="mb-2 flex w-full items-center gap-3 rounded-2xl bg-slate-50 p-3 text-left"
+                >
+                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white text-slate-500"><LogIn className="h-5 w-5" aria-hidden="true" /></span>
+                  <span>
+                    <span className="block text-[15px] font-semibold text-slate-900">Login or sign up</span>
+                    <span className="block text-xs text-slate-500">See your trips, bookings and tickets</span>
+                  </span>
+                </button>
+              )}
               {[...USER_LINKS, ...MORE_LINKS].map((l) => (
-                <Link key={l.to} to={l.to} className={`flex items-center gap-3 rounded-xl px-3 py-3 text-[15px] font-bold ${isActive(pathname, l.to) ? "bg-orange-50 text-[#E8481C]" : "text-slate-800 hover:bg-slate-50"}`}>
+                <Link key={l.to} to={l.to} className={`flex items-center gap-3 rounded-xl px-3 py-3 text-[15px] font-medium ${isActive(pathname, l.to) ? "bg-orange-50 text-[#E8481C]" : "text-slate-800 hover:bg-slate-50"}`}>
                   <l.icon className="h-5 w-5" aria-hidden="true" /> {l.label}
-                  {l.isNew && <span className="rounded-md bg-[#FF5A2C] px-1.5 py-0.5 text-[10px] font-extrabold text-white">NEW</span>}
+                  {l.isNew && <span className="rounded-md bg-[#FF5A2C] px-1.5 py-0.5 text-[10px] font-semibold text-white">NEW</span>}
                 </Link>
               ))}
-              <p className="mb-1 mt-4 px-3 text-xs font-extrabold uppercase tracking-wide text-slate-500">For partners</p>
+              <p className="mb-1 mt-4 px-3 text-xs font-semibold uppercase tracking-wide text-slate-500">For partners</p>
               {PARTNER_LINKS.map((p) => (
-                <a key={p.label} href={`${partnerUrl}${p.path}`} className="flex items-center gap-3 rounded-xl px-3 py-3 text-[15px] font-bold text-slate-800 hover:bg-slate-50">
+                <a key={p.label} href={`${partnerUrl}${p.path}`} className="flex items-center gap-3 rounded-xl px-3 py-3 text-[15px] font-medium text-slate-800 hover:bg-slate-50">
                   <p.icon className="h-5 w-5 text-[#FF5A2C]" aria-hidden="true" /> {p.label}
                 </a>
               ))}
             </nav>
             <div className="flex flex-col gap-2 border-t border-slate-100 p-4 pb-[calc(1rem+env(safe-area-inset-bottom))]">
               {isAdminUser(user) && (
-                <a href="/admin" className="flex h-11 items-center justify-center gap-2 rounded-xl border border-slate-300 text-sm font-bold text-slate-800">
+                <a href="/admin" className="flex h-11 items-center justify-center gap-2 rounded-xl border border-slate-300 text-sm font-medium text-slate-800">
                   <ShieldCheck className="h-4 w-4" aria-hidden="true" /> Admin portal · {adminRoleLabel(user)}
                 </a>
               )}
-              <button type="button" onClick={() => { setMenuOpen(false); planTrip(); }} className="flex h-11 items-center justify-center gap-2 rounded-xl bg-[#FF5A2C] text-sm font-extrabold text-white">
+              <button type="button" onClick={() => { setMenuOpen(false); planTrip(); }} className="flex h-11 items-center justify-center gap-2 rounded-xl bg-[#FF5A2C] text-sm font-semibold text-white">
                 <Plus className="h-4 w-4" aria-hidden="true" /> Plan a trip
               </button>
-              {!user && (
-                <button type="button" onClick={() => { setMenuOpen(false); openAuthModal({ intent: "LOGIN" }); }} className="flex h-11 items-center justify-center rounded-xl border border-slate-300 text-sm font-bold text-slate-800">
-                  Sign in or create account
-                </button>
-              )}
+              <div className="flex items-center justify-between gap-2">
+                <CountryPicker dropUp />
+                {user && (
+                  <button type="button" onClick={() => { setMenuOpen(false); if (typeof logout === "function") logout("/"); }} className="h-10 rounded-xl px-3 text-sm font-medium text-slate-600 hover:bg-slate-50">
+                    Sign out
+                  </button>
+                )}
+              </div>
             </div>
           </div>
         </div>
-      )}
+      , document.body)}
     </header>
   );
 }

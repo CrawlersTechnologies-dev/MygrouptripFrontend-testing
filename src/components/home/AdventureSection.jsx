@@ -29,21 +29,21 @@ export default function AdventureSection({ liveTrips = [], onOpenOrganizer }) {
       <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div className="max-w-2xl">
-            <span className="inline-flex items-center gap-2 rounded-full border border-cyan-300/40 bg-cyan-300/10 px-3.5 py-1.5 text-xs font-extrabold uppercase tracking-wide text-cyan-200">
+            <span className="inline-flex items-center gap-2 rounded-full border border-cyan-300/40 bg-cyan-300/10 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wide text-cyan-200">
               <span className="h-2 w-2 animate-pulse rounded-full bg-cyan-300" aria-hidden="true" /> Adventure activities · launching soon
             </span>
-            <h2 id="home-adv" className="mt-4 text-[32px] font-extrabold leading-[1.05] tracking-[-0.03em] sm:text-[48px]">
+            <h2 id="home-adv" className="mt-4 text-[24px] font-semibold leading-[1.15] tracking-[-0.02em] sm:text-[32px]">
               Your next <span className="bg-gradient-to-r from-[#FF8A5C] to-[#FFD166] bg-clip-text text-transparent">adrenaline rush</span> starts here
             </h2>
-            <p className="mt-3 text-base leading-relaxed text-slate-300 sm:text-lg">
+            <p className="mt-2 text-sm leading-relaxed text-slate-300 sm:text-base">
               Rafting, paragliding, scuba, snow treks and more, with licensed local organisers. See the location, season and level before you book.
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
-            <Link to="/adventure-trips" className="flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-extrabold text-slate-900 hover:bg-orange-50">
+            <Link to="/adventure-trips" className="flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-semibold text-slate-900 hover:bg-orange-50">
               Explore adventure trips <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
-            <a href={`${partnerUrl}/login?register=true`} className="rounded-xl border border-white/30 px-5 py-3 text-sm font-extrabold text-white hover:bg-white/10">
+            <a href={`${partnerUrl}/login?register=true`} className="rounded-xl border border-white/30 px-5 py-3 text-sm font-semibold text-white hover:bg-white/10">
               List your activity
             </a>
           </div>
@@ -59,7 +59,7 @@ export default function AdventureSection({ liveTrips = [], onOpenOrganizer }) {
                 type="button"
                 aria-pressed={on}
                 onClick={() => setType(t)}
-                className={`flex shrink-0 items-center gap-2 rounded-full px-4 py-2.5 text-sm font-bold transition-all duration-300 ${on ? "bg-white text-slate-900 shadow-[0_8px_20px_rgba(0,0,0,0.25)]" : "border border-white/20 text-slate-200 hover:border-white/50 hover:bg-white/5"}`}
+                className={`flex shrink-0 items-center gap-2 rounded-full px-4 py-2.5 text-sm font-medium transition-all duration-300 ${on ? "bg-white text-slate-900 shadow-[0_8px_20px_rgba(0,0,0,0.25)]" : "border border-white/20 text-slate-200 hover:border-white/50 hover:bg-white/5"}`}
               >
                 <Icon className="h-4 w-4" aria-hidden="true" /> {t === "All" ? "All activities" : t}
               </button>
@@ -67,7 +67,7 @@ export default function AdventureSection({ liveTrips = [], onOpenOrganizer }) {
           })}
         </div>
 
-        <div className="mt-6 grid auto-rows-[220px] grid-cols-1 gap-4 sm:grid-cols-2 lg:auto-rows-[240px] lg:grid-cols-4">
+        <div className="-mx-4 mt-6 flex snap-x gap-3 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:grid sm:auto-rows-[220px] sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:px-0 lg:auto-rows-[240px] lg:grid-cols-4 [&::-webkit-scrollbar]:hidden">
           {list.map((a, i) => {
             const big = i === 0 && list.length > 2;
             // Keep rows full: a lone last tile (6 items) or a pair spans the width.
@@ -77,19 +77,19 @@ export default function AdventureSection({ liveTrips = [], onOpenOrganizer }) {
               <Link
                 key={a.id}
                 to="/adventure-trips"
-                className={`group relative flex flex-col justify-end overflow-hidden rounded-[26px] bg-slate-800 p-5 ring-1 ring-white/10 transition-transform duration-500 hover:-translate-y-1 animate-[fadeUp_500ms_ease-out_both] ${big ? "sm:col-span-2 lg:row-span-2" : wide}`}
+                className={`group relative flex h-[220px] w-[78%] shrink-0 snap-start flex-col justify-end overflow-hidden rounded-[22px] bg-slate-800 p-5 sm:h-auto sm:w-auto ring-1 ring-white/10 transition-transform duration-500 hover:-translate-y-1 animate-[fadeUp_500ms_ease-out_both] ${big ? "sm:col-span-2 lg:row-span-2" : wide}`}
                 style={{ animationDelay: `${i * 60}ms` }}
               >
                 <img src={unsplash(a.img, big ? 1400 : 800)} alt={`${a.title} in ${a.place}`} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110" />
                 <span className="absolute inset-0 bg-gradient-to-t from-[#051B24] via-[#051B24]/40 to-transparent" aria-hidden="true" />
-                <span className="absolute left-4 top-4 flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1.5 text-xs font-bold backdrop-blur-md">
+                <span className="absolute left-4 top-4 flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1.5 text-xs font-medium backdrop-blur-md">
                   <Icon className="h-3.5 w-3.5" aria-hidden="true" /> {a.type}
                 </span>
-                <span className="absolute right-4 top-4 rounded-full bg-[#FF5A2C] px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wide">Soon</span>
+                <span className="absolute right-4 top-4 rounded-full bg-[#FF5A2C] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide">Soon</span>
                 <span className="relative flex flex-col gap-2">
-                  <span className={`font-extrabold leading-tight tracking-[-0.02em] ${big ? "text-3xl sm:text-4xl" : "text-xl"}`}>{a.title}</span>
+                  <span className={`font-semibold leading-tight tracking-[-0.02em] ${big ? "text-2xl sm:text-[28px]" : "text-lg"}`}>{a.title}</span>
                   <span className="flex items-center gap-1.5 text-sm font-semibold text-slate-200"><MapPin className="h-4 w-4 text-[#FF8A5C]" aria-hidden="true" />{a.place}</span>
-                  <span className="flex flex-wrap gap-1.5 pt-1 text-[11px] font-bold">
+                  <span className="flex flex-wrap gap-1.5 pt-1 text-[11px] font-medium">
                     <span className="flex items-center gap-1 rounded-full bg-white/15 px-2.5 py-1 backdrop-blur"><CalendarDays className="h-3.5 w-3.5" aria-hidden="true" />{a.season}</span>
                     <span className="flex items-center gap-1 rounded-full bg-white/15 px-2.5 py-1 backdrop-blur"><Gauge className="h-3.5 w-3.5" aria-hidden="true" />{a.level}</span>
                   </span>
@@ -102,8 +102,8 @@ export default function AdventureSection({ liveTrips = [], onOpenOrganizer }) {
         {liveTrips.length > 0 && (
           <div className="mt-12">
             <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
-              <h3 className="text-2xl font-extrabold tracking-[-0.02em]">Adventure trips you can book now</h3>
-              <Link to="/adventure-trips" className="text-sm font-extrabold text-cyan-200 hover:text-white">See all →</Link>
+              <h3 className="text-lg font-semibold sm:text-xl">Adventure trips you can book now</h3>
+              <Link to="/adventure-trips" className="text-sm font-semibold text-cyan-200 hover:text-white">See all →</Link>
             </div>
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {liveTrips.slice(0, 3).map((t) => (

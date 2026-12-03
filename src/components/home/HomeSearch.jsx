@@ -2,7 +2,7 @@ import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from "re
 import { Search, MapPin, Minus, Plus, X } from "lucide-react";
 import { useAppNavigate } from "@/components/AppRouter";
 import { getAllDestinationsList } from "@/data/destinations.data";
-import { CategoryIllustration } from "./HomeIcons";
+import { Category3D } from "./HomeIcons";
 import { SEARCH_CATEGORIES, TRIP_LENGTHS, TRAVELLER_TYPES } from "./homeData";
 
 /*
@@ -126,11 +126,11 @@ export default function HomeSearch() {
   const popCls = "absolute z-30 mt-3 rounded-3xl border border-slate-100 bg-white p-5 shadow-[0_24px_60px_rgba(15,23,42,0.18)] animate-[popIn_220ms_cubic-bezier(.2,.8,.2,1)]";
 
   return (
-    <section className="relative z-20 mx-auto -mt-20 max-w-6xl px-3 sm:-mt-24 sm:px-6 lg:px-8">
+    <section className="relative z-20 mx-auto mt-4 max-w-6xl px-4 sm:px-6 md:-mt-24 lg:px-8">
       <style>{"@keyframes popIn{from{opacity:0;transform:translateY(-6px) scale(.98)}to{opacity:1;transform:none}}"}</style>
       <form onSubmit={submit} className="rounded-[28px] border border-slate-100 bg-white shadow-[0_30px_70px_rgba(15,23,42,0.18)]">
         {/* Category pills */}
-        <div role="tablist" aria-label="What are you looking for" className="flex gap-2 overflow-x-auto rounded-t-[28px] bg-[#F3F6FB] p-3 [scrollbar-width:none] sm:p-4 lg:justify-center">
+        <div role="tablist" aria-label="What are you looking for" className="hidden gap-2 md:flex overflow-x-auto rounded-t-[28px] bg-[#F3F6FB] p-3 [scrollbar-width:none] sm:p-4 lg:justify-center">
           {SEARCH_CATEGORIES.map((c) => {
             const on = c.id === cat;
             return (
@@ -140,17 +140,17 @@ export default function HomeSearch() {
                 role="tab"
                 aria-selected={on}
                 onClick={() => setCat(c.id)}
-                className={`group flex shrink-0 items-center gap-3 rounded-full border py-2 pl-2 pr-5 text-[15px] font-bold transition-all duration-300 ease-out ${
+                className={`group flex shrink-0 items-center gap-3 rounded-full border py-2 pl-2 pr-5 text-[15px] font-medium transition-all duration-300 ease-out ${
                   on
                     ? "border-slate-200 bg-white text-slate-900 shadow-[0_6px_18px_rgba(15,23,42,0.10)]"
                     : "border-transparent text-slate-600 hover:bg-white/70 hover:text-slate-900"
                 }`}
               >
                 <span className={`transition-transform duration-300 ${on ? "scale-100" : "scale-90 group-hover:scale-100"}`}>
-                  <CategoryIllustration name={c.icon} size={44} />
+                  <Category3D name={c.icon} size={44} />
                 </span>
                 {c.label}
-                {c.soon && <span className="rounded bg-slate-900 px-1.5 py-px text-[9px] font-extrabold text-white">SOON</span>}
+                {c.soon && <span className="rounded bg-slate-900 px-1.5 py-px text-[9px] font-semibold text-white">SOON</span>}
               </button>
             );
           })}
@@ -170,7 +170,7 @@ export default function HomeSearch() {
 
             {/* Where */}
             <div ref={segRefs.where} className={`${segBase} ${segState("where")} lg:flex-[1.4]`} onClick={() => setActive("where")}>
-              <label htmlFor="home-where" className="text-xs font-extrabold text-slate-900">{current.whereLabel}</label>
+              <label htmlFor="home-where" className="text-xs font-semibold text-slate-900">{current.whereLabel}</label>
               <input
                 id="home-where"
                 ref={inputRef}
@@ -198,7 +198,7 @@ export default function HomeSearch() {
 
             {/* When */}
             <button type="button" ref={segRefs.when} aria-expanded={active === "when"} className={`${segBase} ${segState("when")}`} onClick={() => setActive(active === "when" ? null : "when")}>
-              <span className="text-xs font-extrabold text-slate-900">When</span>
+              <span className="text-xs font-semibold text-slate-900">When</span>
               <span className={`truncate text-[15px] ${whenSummary ? "font-semibold text-slate-900" : "font-medium text-slate-400"}`}>{whenSummary || "Any month"}</span>
             </button>
             {divider("when", "travellers")}
@@ -206,13 +206,13 @@ export default function HomeSearch() {
             {/* Travellers + search */}
             <div ref={segRefs.travellers} className={`relative z-[1] flex min-w-0 flex-1 cursor-pointer flex-row items-center gap-3 rounded-full py-3 pl-6 pr-6 text-left transition-colors duration-300 ease-out lg:py-2 lg:pr-2 ${segState("travellers")}`} onClick={() => setActive("travellers")}>
               <span className="flex min-w-0 flex-1 flex-col">
-                <span className="text-xs font-extrabold text-slate-900">Travellers</span>
+                <span className="text-xs font-semibold text-slate-900">Travellers</span>
                 <span className={`truncate text-[15px] ${peopleSummary ? "font-semibold text-slate-900" : "font-medium text-slate-400"}`}>{peopleSummary || "Add travellers"}</span>
               </span>
               <button
                 type="submit"
                 onClick={(e) => e.stopPropagation()}
-                className={`hidden shrink-0 items-center gap-2 rounded-full bg-[#FF5A2C] font-extrabold text-white shadow-[0_10px_24px_rgba(255,90,44,0.40)] transition-all duration-300 hover:bg-[#E8481C] lg:flex ${active ? "h-12 px-6" : "h-12 w-12 justify-center"}`}
+                className={`hidden shrink-0 items-center gap-2 rounded-full bg-[#FF5A2C] font-semibold text-white shadow-[0_10px_24px_rgba(255,90,44,0.40)] transition-all duration-300 hover:bg-[#E8481C] lg:flex ${active ? "h-12 px-6" : "h-12 w-12 justify-center"}`}
                 aria-label="Search"
               >
                 <Search className="h-5 w-5" aria-hidden="true" />
@@ -223,7 +223,7 @@ export default function HomeSearch() {
             {/* Popovers */}
             {active === "where" && (
               <div className={`${popCls} left-0 top-full w-full lg:w-[420px]`} onMouseDown={(e) => e.preventDefault()}>
-                <p className="mb-2 px-2 text-xs font-extrabold uppercase tracking-wide text-slate-500">{where ? "Matching destinations" : "Popular destinations"}</p>
+                <p className="mb-2 px-2 text-xs font-semibold uppercase tracking-wide text-slate-500">{where ? "Matching destinations" : "Popular destinations"}</p>
                 {suggestions.length === 0 ? (
                   <p className="px-2 py-3 text-sm text-slate-600">Press Enter to search for “{where}”.</p>
                 ) : (
@@ -239,7 +239,7 @@ export default function HomeSearch() {
                           className="flex w-full items-center gap-3 rounded-2xl px-2 py-2 text-left transition-colors hover:bg-slate-50"
                         >
                           <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-slate-100"><MapPin className="h-5 w-5 text-slate-600" aria-hidden="true" /></span>
-                          <span className="flex flex-col"><span className="text-[15px] font-bold text-slate-900">{d.name}</span><span className="text-xs font-medium text-slate-500">{d.state}</span></span>
+                          <span className="flex flex-col"><span className="text-[15px] font-medium text-slate-900">{d.name}</span><span className="text-xs font-medium text-slate-500">{d.state}</span></span>
                         </button>
                       </li>
                     ))}
@@ -250,7 +250,7 @@ export default function HomeSearch() {
 
             {active === "when" && (
               <div className={`${popCls} left-0 top-full w-full lg:left-1/2 lg:w-[620px] lg:-translate-x-1/2`}>
-                <p className="mb-2 text-sm font-extrabold text-slate-900">Trip length</p>
+                <p className="mb-2 text-sm font-semibold text-slate-900">Trip length</p>
                 <div className="mb-5 flex flex-wrap gap-2">
                   {TRIP_LENGTHS.map((l) => (
                     <button
@@ -258,15 +258,15 @@ export default function HomeSearch() {
                       type="button"
                       aria-pressed={length === l.id}
                       onClick={() => setLength(l.id)}
-                      className={`rounded-full border px-4 py-2 text-sm font-bold transition-all duration-200 ${length === l.id ? "border-slate-900 bg-slate-900 text-white" : "border-slate-200 bg-white text-slate-700 hover:border-slate-400"}`}
+                      className={`rounded-full border px-4 py-2 text-sm font-medium transition-all duration-200 ${length === l.id ? "border-slate-900 bg-slate-900 text-white" : "border-slate-200 bg-white text-slate-700 hover:border-slate-400"}`}
                     >
                       {l.id === "any" ? "Any length" : l.label}
                     </button>
                   ))}
                 </div>
                 <div className="mb-2 flex items-center justify-between">
-                  <p className="text-sm font-extrabold text-slate-900">Month</p>
-                  {month && <button type="button" onClick={() => setMonth(null)} className="text-xs font-bold text-slate-500 underline">Clear</button>}
+                  <p className="text-sm font-semibold text-slate-900">Month</p>
+                  {month && <button type="button" onClick={() => setMonth(null)} className="text-xs font-medium text-slate-500 underline">Clear</button>}
                 </div>
                 <div className="grid grid-cols-3 gap-2 sm:grid-cols-4 lg:grid-cols-6">
                   {months.map((m) => (
@@ -280,7 +280,7 @@ export default function HomeSearch() {
                       }}
                       className={`flex flex-col items-center rounded-2xl border py-3 transition-all duration-200 ${month === m.value ? "border-[#FF5A2C] bg-orange-50 text-[#C2410C]" : "border-slate-200 text-slate-700 hover:-translate-y-0.5 hover:border-slate-400"}`}
                     >
-                      <span className="text-base font-extrabold">{m.month}</span>
+                      <span className="text-base font-semibold">{m.month}</span>
                       <span className="text-[11px] font-semibold opacity-70">{m.year}</span>
                     </button>
                   ))}
@@ -291,18 +291,18 @@ export default function HomeSearch() {
             {active === "travellers" && (
               <div className={`${popCls} right-0 top-full w-full lg:w-[380px]`}>
                 <div className="flex items-center justify-between border-b border-slate-100 pb-4">
-                  <span className="flex flex-col"><span className="text-[15px] font-bold text-slate-900">Travellers</span><span className="text-xs text-slate-500">How many are going?</span></span>
+                  <span className="flex flex-col"><span className="text-[15px] font-medium text-slate-900">Travellers</span><span className="text-xs text-slate-500">How many are going?</span></span>
                   <span className="flex items-center gap-3">
                     <button type="button" aria-label="Fewer travellers" disabled={people === 0} onClick={() => setPeople((n) => Math.max(0, n - 1))} className="grid h-9 w-9 place-items-center rounded-full border border-slate-300 text-slate-700 transition-colors hover:border-slate-900 disabled:opacity-30">
                       <Minus className="h-4 w-4" aria-hidden="true" />
                     </button>
-                    <span className="w-6 text-center text-base font-extrabold tabular-nums" aria-live="polite">{people}</span>
+                    <span className="w-6 text-center text-base font-semibold tabular-nums" aria-live="polite">{people}</span>
                     <button type="button" aria-label="More travellers" disabled={people >= 30} onClick={() => setPeople((n) => Math.min(30, n + 1))} className="grid h-9 w-9 place-items-center rounded-full border border-slate-300 text-slate-700 transition-colors hover:border-slate-900 disabled:opacity-30">
                       <Plus className="h-4 w-4" aria-hidden="true" />
                     </button>
                   </span>
                 </div>
-                <p className="mb-2 mt-4 text-sm font-extrabold text-slate-900">Travelling as</p>
+                <p className="mb-2 mt-4 text-sm font-semibold text-slate-900">Travelling as</p>
                 <div className="flex flex-wrap gap-2">
                   {TRAVELLER_TYPES.map((t) => (
                     <button
@@ -310,25 +310,25 @@ export default function HomeSearch() {
                       type="button"
                       aria-pressed={travelType === t}
                       onClick={() => setTravelType(travelType === t ? "" : t)}
-                      className={`rounded-full border px-4 py-2 text-sm font-bold transition-all duration-200 ${travelType === t ? "border-slate-900 bg-slate-900 text-white" : "border-slate-200 text-slate-700 hover:border-slate-400"}`}
+                      className={`rounded-full border px-4 py-2 text-sm font-medium transition-all duration-200 ${travelType === t ? "border-slate-900 bg-slate-900 text-white" : "border-slate-200 text-slate-700 hover:border-slate-400"}`}
                     >
                       {t}
                     </button>
                   ))}
                 </div>
-                <button type="submit" className="mt-5 flex h-12 w-full items-center justify-center gap-2 rounded-2xl bg-[#FF5A2C] font-extrabold text-white hover:bg-[#E8481C]">
+                <button type="submit" className="mt-5 flex h-12 w-full items-center justify-center gap-2 rounded-2xl bg-[#FF5A2C] font-semibold text-white hover:bg-[#E8481C]">
                   <Search className="h-5 w-5" aria-hidden="true" /> Search
                 </button>
               </div>
             )}
           </div>
 
-          <button type="submit" className="mt-3 flex h-14 w-full items-center justify-center gap-2 rounded-2xl bg-[#FF5A2C] text-lg font-extrabold text-white shadow-[0_12px_28px_rgba(255,90,44,0.40)] hover:bg-[#E8481C] lg:hidden">
+          <button type="submit" className="mt-3 flex h-12 w-full items-center justify-center gap-2 rounded-2xl bg-[#FF5A2C] text-base font-semibold text-white shadow-[0_12px_28px_rgba(255,90,44,0.40)] hover:bg-[#E8481C] lg:hidden">
             <Search className="h-5 w-5" aria-hidden="true" /> Search
           </button>
 
-          <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 px-2">
-            <span className="text-[13px] font-bold text-slate-500">Filters:</span>
+          <div className="mt-3 hidden flex-wrap items-center gap-x-5 gap-y-2 px-2 md:flex">
+            <span className="text-[13px] font-medium text-slate-500">Filters:</span>
             {[
               ["verified", "Verified operators only"],
               ["women", "Women-only groups"],
