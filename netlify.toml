@@ -10,6 +10,6 @@
 # NEXT_PUBLIC_BROWSER_API_BASE=/mgt-api in the site's environment variables.
 [[redirects]]
   from = "/mgt-api/*"
-  to = "https://api.mygrouptrip.in/api/:splat"
+  to = "https://staging-api.mygrouptrip.in/api/:splat"
   status = 200
   force = true
